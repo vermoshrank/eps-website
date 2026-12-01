@@ -1,69 +1,191 @@
 import Image from "next/image";
+import Link from "next/link";
+import { connection } from "next/server";
+import { Suspense } from "react";
+import { Hero } from "./hero";
+import { articles } from "./article-content";
+import { announcements, contacts, instagramPosts } from "./home-content";
+import { Icon } from "./icons";
+import SectionReveals from "./section-reveals";
+import { SiteHeader } from "./site-header";
+
+// The program cards share one layout and use icon names from the Icon component.
+const programs = [
+  {
+    name: "Academic Content",
+    icon: "book",
+    description: "Read an article, listen to a podcast, or take a side in a debate. Our educational posts unpack ideas one question at a time.",
+  },
+  {
+    name: "Events",
+    icon: "dice",
+    description: "Play out a prisoner’s dilemma, try a social experiment, or join a debate. Our game nights and simulations put theory to the test.",
+  },
+  {
+    name: "Research Lab",
+    icon: "chart",
+    description: "Explore economic consulting with mentors from Analysis Group. See how applied microeconomics helps answer questions about people and markets.",
+  },
+] as const;
+
+function Brand() {
+  return (
+    <a className="brand" href="#top" aria-label="UBC Economic theory & Philosophy Society, back to top">
+      <Image src="/eps/society-mark.png" width={39} height={42} alt="" />
+      <span>UBC Economic theory<br />&amp; Philosophy Society</span>
+    </a>
+  );
+}
+
+function InstagramLink({ children }: { children: React.ReactNode }) {
+  return <a className="text-link" href={contacts.instagram}>{children}<Icon name="external" size={15} /></a>;
+}
+
+function EventAnnouncements() {
+  return <p>Our next event hasn’t been announced yet. Find dates and RSVP details on <a className="inline-link" href={contacts.instagram}>@epsubc</a>.</p>;
+}
+
+async function getNextEvent() {
+  // Evaluate nonempty schedules at request time so a past event never stays featured.
+  await connection();
+  const now = Date.now();
+  return announcements.events
+    .filter((event) => Date.parse(event.startsAt) >= now)
+    .sort((a, b) => Date.parse(a.startsAt) - Date.parse(b.startsAt))[0];
+}
+
+async function NextEvent() {
+  const next = await getNextEvent();
+  if (!next) return <EventAnnouncements />;
+
+  // Show the event in Vancouver time regardless of the server's time zone.
+  const dateTime = new Intl.DateTimeFormat("en-CA", {
+    dateStyle: "full", timeStyle: "short", timeZone: "America/Vancouver",
+  }).format(new Date(next.startsAt));
+  return (
+    <div className="event-details">
+      <h3>{next.title}</h3>
+      <p><time dateTime={next.startsAt}>{dateTime} (Vancouver time)</time><br />{next.location}</p>
+      {next.rsvpUrl && <a className="text-link" href={next.rsvpUrl}>RSVP<Icon name="external" size={15} /></a>}
+    </div>
+  );
+}
+
+const questions = [
+  { question: "What kinds of questions does EPS explore?", answer: "Why is housing so expensive? When does it make sense to cooperate with a stranger? We use economics and philosophy to look at everyday choices from more than one angle." },
+  { question: "How can I find an event?", answer: <><a className="inline-link" href="#events">Upcoming Events</a> lists our next confirmed event. We also share announcements, locations, and RSVP details on <a className="inline-link" href={contacts.instagram}>@epsubc</a>.</> },
+  { question: "What does the Research Lab do?", answer: "Through our partnership with Analysis Group, students learn from mentors in economic consulting and explore how economists study individual choices, firms, and markets." },
+  { question: "Where do you announce recruitment?", answer: <>We announce openings on <a className="inline-link" href={contacts.instagram}>Instagram</a>. Visit <a className="inline-link" href="#join">How to Join</a> for the application link when a cycle opens.</> },
+];
 
 export default function Home() {
+  const { recruitment } = announcements;
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
+    <div id="top">
+      <SiteHeader />
+
+      {/* The skip link can focus main without adding it to the tab order. */}
+      <main id="main" tabIndex={-1}>
+        <Hero recruitmentOpen={Boolean(recruitment)} />
+        <SectionReveals />
+
+        <section className="mission-band" id="mission" aria-labelledby="mission-heading">
+          <div className="wrap mission-inner" data-reveal="">
+            <h2 id="mission-heading">Our mission</h2>
+            <p>We bring curious students together to ask how people make decisions, how institutions shape those choices, and what makes a society just. We start with ideas anyone can explore and make room to disagree with respect.</p>
+          </div>
+        </section>
+
+        <section className="wrap programs section-space" id="programs" aria-labelledby="programs-heading">
+          <h2 id="programs-heading" data-program-reveal="">What We Do</h2>
+          <div className="program-grid">
+            {programs.map((program) => (
+              <article key={program.name} data-program-reveal="">
+                <Icon name={program.icon} size={32} />
+                <h3>{program.name}</h3><p>{program.description}</p>
+                {program.name === "Academic Content" && (
+                  <section className="latest-articles" aria-labelledby="latest-heading">
+                    <h4 id="latest-heading">Latest Articles</h4>
+                    {articles.length ? (
+                      <ul>{articles.slice(0, 2).map(({ slug, title }) => (
+                        <li key={slug}><Link href={`/articles/${slug}`}>{title}</Link></li>
+                      ))}</ul>
+                    ) : <p>New articles are coming soon.</p>}
+                    <Link className="text-link" href="/articles">View all articles<Icon name="arrow" size={16} /></Link>
+                  </section>
+                )}
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section className="wrap events" id="events" aria-labelledby="events-heading">
+          <div className="events-inner" data-reveal="">
+            <div className="events-title"><Icon name="calendar" size={27} /><h2 id="events-heading">Upcoming Events</h2></div>
+            {/* The calendar lookup can finish independently of the rest of the page. */}
+            {announcements.events.length ? <Suspense fallback={<p>Checking the event calendar…</p>}><NextEvent /></Suspense> : <EventAnnouncements />}
+          </div>
+        </section>
+
+        <section className="wrap gallery section-space" id="instagram" aria-labelledby="instagram-heading">
+          <div className="section-heading" data-reveal="">
+            <h2 id="instagram-heading">From Our Instagram</h2>
+            <InstagramLink>Follow @epsubc</InstagramLink>
+          </div>
+          <div className="post-grid">
+            {instagramPosts.map((post) => (
+              <a className="post" key={post.url} href={post.url} data-reveal="">
+                <div className="post-image">
+                  <Image src={post.thumbnail} fill sizes="(max-width: 600px) 90vw, (max-width: 1250px) 30vw, 375px" alt="" />
+                </div>
+                <div className="post-caption">
+                  <span className="post-category">{post.category}</span><Icon name="external" size={18} />
+                  <h3>{post.title}</h3>
+                </div>
+              </a>
+            ))}
+          </div>
+        </section>
+
+        <section className="faq-band" id="faq" aria-labelledby="faq-heading">
+          <div className="wrap faq-inner">
+            <h2 id="faq-heading" data-reveal="">Frequently asked<br className="desktop-break" /> questions</h2>
+            {/* Native disclosures toggle the answers and support keyboard input. */}
+            <div className="questions" data-reveal="">{questions.map(({ question, answer }) => (
+              <details key={question}>
+                <summary>{question}<span className="disclosure-icon"><Icon name="plus" size={17} /><Icon name="minus" size={17} /></span></summary>
+                <div className="answer"><p>{answer}</p></div>
+              </details>
+            ))}</div>
+          </div>
+        </section>
+
+        {/* The hero and this section share the same recruitment status. */}
+        <section className="join-band" id="join" aria-labelledby="join-heading">
+          <div className="wrap join-inner" data-reveal="">
+            <h2 id="join-heading">How to Join</h2>
+            <div><p>{recruitment?.description ?? "Applications are currently closed. We announce each new round on Instagram, along with open roles and how to apply."}</p>
+              {recruitment
+                ? <a className="button button-light" href={recruitment.applicationUrl}>Apply to EPS<Icon name="arrow" size={17} /></a>
+                : <InstagramLink>Recruitment updates</InstagramLink>}
+            </div>
+          </div>
+        </section>
       </main>
+
+      <footer>
+        <div className="wrap" data-reveal="">
+          <div className="footer-main">
+            <Brand />
+            <div className="footer-links">
+              <a href={contacts.instagram}>Instagram<Icon name="external" size={13} /></a>
+              <a href={`mailto:${contacts.general}`}>{contacts.general}</a>
+              <a href={`mailto:${contacts.partnerships}`}>Partner With Us<Icon name="arrow" size={14} /></a>
+            </div>
+          </div>
+          <p className="credit">Built and maintained by George Li, Website Developer/Director 2026–2027.</p>
+        </div>
+      </footer>
     </div>
   );
 }

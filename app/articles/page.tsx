@@ -1,0 +1,42 @@
+import type { Metadata } from "next";
+import Image from "next/image";
+import Link from "next/link";
+import { articles } from "../article-content";
+import { Icon } from "../icons";
+import { ArticleByline } from "./article-byline";
+
+export const metadata: Metadata = {
+  title: "Articles | UBC EPS",
+  description: "Read essays on economics and philosophy from the UBC EPS Academic team.",
+};
+
+export default function ArticlesPage() {
+  return (
+    <>
+      <header className="archive-heading">
+        <h1>Articles</h1>
+        <p>Essays on economics and philosophy from the EPS Academic team.</p>
+      </header>
+      {articles.length ? (
+        <ul className="article-list">
+          {articles.map((article) => (
+            <li key={article.slug}>
+              <article className="archive-entry">
+                {article.cover && (
+                  <div className="article-cover">
+                    <Image src={article.cover.src} alt={article.cover.alt} fill sizes="(max-width: 600px) 112px, 230px" />
+                  </div>
+                )}
+                <div className="archive-copy">
+                  <h2><Link href={`/articles/${article.slug}`}>{article.title}<Icon name="arrow" size={23} /></Link></h2>
+                  <ArticleByline article={article} />
+                  <p className="article-summary">{article.summary}</p>
+                </div>
+              </article>
+            </li>
+          ))}
+        </ul>
+      ) : <p className="archive-empty">New articles will appear here when they’re published.</p>}
+    </>
+  );
+}

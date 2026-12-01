@@ -7,6 +7,7 @@ const nextConfig: NextConfig = {
   },
   cacheComponents: true,
   partialPrefetching: true,
+  // Process CSS through Tailwind in Turbopack.
   turbopack: {
     rules: {
       "*.css": {

@@ -1,0 +1,53 @@
+// Keep email addresses plain so callers can use them as text or build mailto links.
+export const contacts = {
+  instagram: "https://www.instagram.com/epsubc/",
+  general: "eps.execs@gmail.com",
+  partnerships: "eps.execs.finance@gmail.com",
+} as const;
+
+export type ClubEvent = {
+  title: string;
+  startsAt: string; // ISO 8601 with the Vancouver offset, e.g. -08:00 in winter.
+  location: string;
+  rsvpUrl?: string;
+};
+
+export type Recruitment = {
+  description: string;
+  applicationUrl: string;
+};
+
+// Add only confirmed events. Set recruitment to null between application cycles.
+export const announcements: { events: ClubEvent[]; recruitment: Recruitment | null } = {
+  events: [],
+  recruitment: null,
+};
+
+type InstagramPost = {
+  title: string;
+  category: string;
+  thumbnail: string;
+  url: string;
+};
+
+// Covers and permalinks are paired in the Instagram gallery on the EPS Wix homepage.
+export const instagramPosts: InstagramPost[] = [
+  {
+    title: "Can supply side subsidies bring back housing affordability?",
+    category: "Academic article",
+    thumbnail: "/eps/housing.webp",
+    url: "https://www.instagram.com/reel/DgBfuiNSskp/",
+  },
+  {
+    title: "A costly FOMO: objections to Pascal’s Wager",
+    category: "Academic article",
+    thumbnail: "/eps/pascal.webp",
+    url: "https://www.instagram.com/reel/Df7x0B8TPQx/",
+  },
+  {
+    title: "The Art of Betrayal",
+    category: "Game theory event",
+    thumbnail: "/eps/dilemma.webp",
+    url: "https://www.instagram.com/reel/DfyVW68S1p8/",
+  },
+];
