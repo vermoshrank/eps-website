@@ -34,17 +34,12 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 },
 ```
 
-3. If EPS has an approved cover, add the image under `public/articles/` and include a `cover` field with `src` and descriptive `alt` text. The PDF and metadata entry alone are sufficient.
-4. Run `npm run lint` and `npm run build`. Preview `/articles`, open the title, and check **Open PDF**. The archive sorts by publication date and the homepage shows the two newest entries under **Academic Content**.
+3. If EPS has an approved cover, add the image under `public/articles/` and include a `cover` field with `src` and descriptive `alt` text. The archive uses the EPS logo when the `cover` field is omitted.
+4. Run `npm run lint` and `npm run build`. Preview `/articles`, open the title, and check **Open PDF**. The archive lists articles newest first.
 
 ### Migration handoff
 
-The original [EPS archive](https://epsubc.wixsite.com/home/articles) supplies the bylines and publication dates. The supplied PDF and Wix cover are included for Peter Wang’s *A Costly FOMO*. EPS still needs to supply approved PDF exports for these four articles:
-
-- *Can Supply Side Subsidies Bring Back Housing Affordability?*
-- *Language, Logic, and Non-Existence: Bertrand Russell’s Theory of Descriptions*
-- *A Market Tells a Thousand Words*
-- *The Times They Are a-Changin'—Or Are They?*
+All five articles from the original [EPS archive](https://epsubc.wixsite.com/home/articles) have been migrated with their original bylines and publication dates.
 
 ## Update the Meet the Team page
 

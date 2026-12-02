@@ -42,6 +42,15 @@
   object-position: left center;
 }
 
+.article-cover-default {
+  aspect-ratio: 4 / 3;
+}
+
+.article-cover-default img {
+  object-fit: cover;
+  object-position: center;
+}
+
 .archive-copy {
   max-width: 65ch;
   min-width: 0;

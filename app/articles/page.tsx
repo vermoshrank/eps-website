@@ -22,11 +22,14 @@ export default function ArticlesPage() {
           {articles.map((article) => (
             <li key={article.slug}>
               <article className="archive-entry">
-                {article.cover && (
-                  <div className="article-cover">
-                    <Image src={article.cover.src} alt={article.cover.alt} fill sizes="(max-width: 600px) 112px, 230px" />
-                  </div>
-                )}
+                <div className={article.cover ? "article-cover" : "article-cover article-cover-default"}>
+                  <Image
+                    src={article.cover?.src ?? "/images/eps-article-cover.png"}
+                    alt={article.cover?.alt ?? ""}
+                    fill
+                    sizes="(max-width: 600px) 112px, 230px"
+                  />
+                </div>
                 <div className="archive-copy">
                   <h2><Link href={`/articles/${article.slug}`}>{article.title}<Icon name="arrow" size={23} /></Link></h2>
                   <ArticleByline article={article} />

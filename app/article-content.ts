@@ -10,6 +10,14 @@ export type Article = {
 
 const entries: Article[] = [
   {
+    slug: "housing-affordability",
+    title: "Can Supply Side Subsidies Bring Back Housing Affordability?",
+    authors: ["Benjamin Seethaler", "Shaunak Marde"],
+    publishedOn: "2026-11-21",
+    summary: "Benjamin Seethaler and Shaunak Marde debate whether government subsidies can make rental housing more affordable and whether zoning reform alone can deliver enough new homes.",
+    pdf: "/articles/housing-affordability.pdf",
+  },
+  {
     slug: "a-costly-fomo",
     title: "A Costly FOMO: Objections to Pascal's Wager",
     authors: ["Peter Wang"],
@@ -17,6 +25,32 @@ const entries: Article[] = [
     summary: "If the reward is infinite, what could it cost to believe? Peter Wang examines four objections to Pascal’s wager, from the claims of competing religions to the value of the freedom a believer gives up.",
     pdf: "/articles/a-costly-fomo.pdf",
     cover: { src: "/articles/a-costly-fomo-cover.png", alt: "Engraved portrait of Blaise Pascal" },
+  },
+  {
+    slug: "russells-theory-of-descriptions",
+    title: "Language, Logic, and Non-Existence: Bertrand Russell’s Theory of Descriptions",
+    authors: ["Nikolas Kravariotis-Escuer"],
+    publishedOn: "2026-11-06",
+    summary: "What does it mean to say that the present king of France is bald when France has no king? Nikolas Kravariotis-Escuer explains how Bertrand Russell uses logic to make sense of claims about things that don’t exist.",
+    pdf: "/articles/russells-theory-of-descriptions.pdf",
+  },
+  {
+    slug: "a-market-tells-a-thousand-words",
+    title: "A Market Tells a Thousand Words",
+    authors: ["Kabir Jain"],
+    publishedOn: "2026-11-01",
+    summary: "Kabir Jain uses the economic calculation debate and U.S. wartime production to examine what prices tell us and where government planning can help.",
+    pdf: "/articles/a-market-tells-a-thousand-words.pdf",
+    cover: { src: "/articles/a-market-tells-a-thousand-words-cover.webp", alt: "Portraits of Otto Bauer and Vladimir Lenin" },
+  },
+  {
+    slug: "the-times-they-are-a-changin-or-are-they",
+    title: "The Times They Are a-Changin'—Or Are They?",
+    authors: ["Melih Salli"],
+    publishedOn: "2026-10-09",
+    summary: "Drawing on Hobbes and Rousseau, Melih Salli asks whether technological progress changes human nature or simply gives us new ways to grapple with old anxieties.",
+    pdf: "/articles/the-times-they-are-a-changin-or-are-they.pdf",
+    cover: { src: "/articles/the-times-they-are-a-changin-or-are-they-cover.jpg", alt: "American Progress (1872), a painting by John Gast" },
   },
 ];
 

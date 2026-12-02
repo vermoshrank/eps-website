@@ -11,7 +11,7 @@ export function Hero({ recruitmentOpen }: { recruitmentOpen: boolean }) {
           <h1 id="hero-title">
             <span>How do we</span>{" "}
             <span>decide what</span>{" "}
-            <em>matters?</em>
+            <span className="hero-title-accent">matters?</span>
           </h1>
           <p className="hero-description">The UBC Economic theory &amp; Philosophy Society is a student community exploring the ideas behind the choices we make.</p>
           <div className="hero-actions">

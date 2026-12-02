@@ -179,7 +179,7 @@ p {
   margin-left: auto;
 }
 
-.masthead nav a,
+.masthead nav :is(a, summary),
 .header-instagram {
   display: inline-flex;
   align-items: center;
@@ -191,25 +191,6 @@ p {
 .header-instagram {
   gap: 8px;
   color: var(--burgundy);
-}
-
-.masthead nav a {
-  position: relative;
-}
-
-.masthead nav a::after {
-  content: "";
-  position: absolute;
-  inset-inline: 0;
-  bottom: .45rem;
-  border-bottom: 1px solid var(--burgundy);
-  transform: scaleX(0);
-  transform-origin: left center;
-}
-
-.masthead nav a:focus-visible::after {
-  transform: scaleX(1);
-  transition: none;
 }
 
 /* Shared styles for button and text links. */
@@ -321,31 +302,9 @@ p {
   background: var(--tint);
 }
 
-.latest-articles {
+.program-articles-link {
   grid-column: 2;
-  margin-top: 20px;
-  padding-top: 14px;
-  border-top: 1px solid var(--line);
-}
-
-.latest-articles h4 {
-  margin-bottom: 6px;
-  font-size: .85rem;
-  font-weight: 700;
-}
-
-.latest-articles li a {
-  display: inline-block;
-  padding-block: 4px;
-  color: var(--ink);
-  font: 500 1.12rem/1.4 var(--serif);
-  text-decoration: underline;
-  text-decoration-color: var(--stone);
-}
-
-.latest-articles .text-link svg {
-  width: 16px;
-  height: 16px;
+  margin-top: 8px;
 }
 
 .events-title {
@@ -544,10 +503,6 @@ details[open] .disclosure-icon svg:last-child {
 
 /* Apply hover styling where the primary pointer supports precise hover. */
 @media (hover: hover) and (pointer: fine) {
-  .masthead nav a:hover::after {
-    transform: scaleX(1);
-  }
-
   .text-link:hover,
   .header-instagram:hover,
   .post:hover h3,
@@ -578,10 +533,6 @@ details[open] .disclosure-icon svg:last-child {
     transition: opacity 160ms var(--ease-out);
   }
 
-  .masthead nav a::after {
-    transition: transform 160ms var(--ease-out);
-  }
-
   .button {
     transition: background-color 160ms var(--ease-out), transform 120ms var(--ease-out);
   }
@@ -596,8 +547,8 @@ details[open] .disclosure-icon svg:last-child {
     transition: transform 200ms var(--ease-out);
   }
 
-  /* Keep the masthead visible while it contains keyboard focus. */
-  .masthead[data-scroll-hidden]:not(:has(:focus-visible)) {
+  /* Keep the dropdown and keyboard focus visible during scrolling. */
+  .masthead[data-scroll-hidden]:not(:has(.home-nav[open], :focus-visible)) {
     transform: translateY(calc(-100% - 18px));
   }
 
@@ -703,7 +654,7 @@ details[open] .disclosure-icon svg:last-child {
     margin-top: 5px;
   }
 
-  .masthead nav a {
+  .masthead nav :is(a, summary) {
     font-size: .82rem;
   }
 
@@ -753,7 +704,7 @@ details[open] .disclosure-icon svg:last-child {
     padding-bottom: 0;
   }
 
-  .program-grid svg {
+  .program-grid article > svg {
     width: 28px;
     height: 28px;
   }

@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 const paths = {
   arrow: <path d="M4 12h15m-6-6 6 6-6 6" />,
   down: <path d="M12 4v15m-6-6 6 6 6-6" />,
+  chevron: <path d="m6 9 6 6 6-6" />,
   external: <path d="M6 18 18 6M6.5 6H18v11.5" />,
   pin: <><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z" /><circle cx="12" cy="10" r="2.3" /></>,
   instagram: <><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.7" r="1" fill="currentColor" stroke="none" /></>,

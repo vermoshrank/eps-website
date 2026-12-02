@@ -1,9 +1,86 @@
-.masthead nav a[aria-current] {
+.masthead .nav-control {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  padding-inline: 12px;
+  border-radius: 8px;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.masthead .nav-control:focus-visible,
+.home-nav-links a:focus-visible {
+  outline-offset: -2px;
+}
+
+.masthead nav a[aria-current],
+.home-nav:has([aria-current="page"]) .home-nav-trigger {
   color: var(--burgundy);
 }
 
-.masthead nav a[aria-current]::after {
-  transform: scaleX(1);
+.nav-control[aria-current]::after,
+.home-nav:has([aria-current="page"]) .home-nav-trigger::after {
+  content: "";
+  position: absolute;
+  inset-inline: 12px;
+  inset-block-end: 7px;
+  border-bottom: 1px solid currentColor;
+}
+
+.home-nav {
+  position: relative;
+}
+
+.home-nav-trigger {
+  list-style: none;
+  cursor: pointer;
+}
+
+.home-nav-trigger::-webkit-details-marker {
+  display: none;
+}
+
+.home-nav-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.home-nav[open] .home-nav-trigger {
+  color: var(--burgundy);
+  background: var(--tint);
+}
+
+.home-nav[open] .home-nav-trigger svg {
+  transform: rotate(180deg);
+}
+
+.home-nav-links {
+  position: absolute;
+  z-index: 1;
+  inset-block-start: calc(100% + 4px);
+  inset-inline-start: 0;
+  width: 11rem;
+  max-height: min(19rem, calc(100dvh - var(--masthead-height) - 12px));
+  overflow: auto;
+  padding: 5px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  box-shadow: 0 5px 14px rgb(29 48 78 / 10%);
+}
+
+.masthead .home-nav-links a {
+  display: flex;
+  padding-inline: 12px;
+  border-radius: 8px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .masthead .nav-control:hover,
+  .masthead .home-nav-links a:hover {
+    color: var(--burgundy);
+    background: var(--tint);
+  }
 }
 
 @media (max-width: 360px) {

@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { contacts } from "./home-content";
+import { HomeNavigation } from "./home-navigation";
 import { Icon } from "./icons";
 import { StickyMasthead } from "./sticky-masthead";
 import "./masthead-brand.css";
@@ -18,12 +19,9 @@ export function SiteHeader({ page = "home" }: { page?: "home" | "articles" | "te
             <span className="masthead-brand-name" aria-hidden="true">Economic theory &amp;<br />Philosophy Society</span>
           </Link>
           <nav aria-label="Main navigation">
-            <a href={home + "#mission"}>About</a>
-            <a href={home + "#programs"}>What We Do</a>
-            <Link href="/articles" aria-current={page === "articles" ? "location" : undefined}>Articles</Link>
-            <a href={home + "#events"}>Events</a>
-            <Link href="/team" aria-current={page === "team" ? "page" : undefined}>Team</Link>
-            <a href={home + "#faq"}>FAQ</a>
+            <HomeNavigation isHome={page === "home"} />
+            <Link className="nav-control" href="/articles" aria-current={page === "articles" ? "location" : undefined}>Articles</Link>
+            <Link className="nav-control" href="/team" aria-current={page === "team" ? "page" : undefined}>Team</Link>
           </nav>
           <a className="header-instagram" href={contacts.instagram} aria-label="EPS on Instagram">
             <Icon name="instagram" size={17} /><span>Instagram</span><Icon name="external" size={13} />

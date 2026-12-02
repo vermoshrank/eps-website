@@ -3,7 +3,6 @@ import Link from "next/link";
 import { connection } from "next/server";
 import { Suspense } from "react";
 import { Hero } from "./hero";
-import { articles } from "./article-content";
 import { announcements, contacts, instagramPosts } from "./home-content";
 import { Icon } from "./icons";
 import SectionReveals from "./section-reveals";
@@ -72,7 +71,6 @@ async function NextEvent() {
 }
 
 const questions = [
-  { question: "What kinds of questions does EPS explore?", answer: "Why is housing so expensive? When does it make sense to cooperate with a stranger? We use economics and philosophy to look at everyday choices from more than one angle." },
   { question: "How can I find an event?", answer: <><a className="inline-link" href="#events">Upcoming Events</a> lists our next confirmed event. We also share announcements, locations, and RSVP details on <a className="inline-link" href={contacts.instagram}>@epsubc</a>.</> },
   { question: "What does the Research Lab do?", answer: "Through our partnership with Analysis Group, students learn from mentors in economic consulting and explore how economists study individual choices, firms, and markets." },
   { question: "Where do you announce recruitment?", answer: <>We announce openings on <a className="inline-link" href={contacts.instagram}>Instagram</a>. Visit <a className="inline-link" href="#join">How to Join</a> for the application link when a cycle opens.</> },
@@ -104,15 +102,7 @@ export default function Home() {
                 <Icon name={program.icon} size={32} />
                 <h3>{program.name}</h3><p>{program.description}</p>
                 {program.name === "Academic Content" && (
-                  <section className="latest-articles" aria-labelledby="latest-heading">
-                    <h4 id="latest-heading">Latest Articles</h4>
-                    {articles.length ? (
-                      <ul>{articles.slice(0, 2).map(({ slug, title }) => (
-                        <li key={slug}><Link href={`/articles/${slug}`}>{title}</Link></li>
-                      ))}</ul>
-                    ) : <p>New articles are coming soon.</p>}
-                    <Link className="text-link" href="/articles">View all articles<Icon name="arrow" size={16} /></Link>
-                  </section>
+                  <Link className="text-link program-articles-link" href="/articles">View all articles<Icon name="arrow" size={16} /></Link>
                 )}
               </article>
             ))}
