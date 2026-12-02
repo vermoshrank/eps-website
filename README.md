@@ -46,6 +46,21 @@ The original [EPS archive](https://epsubc.wixsite.com/home/articles) supplies th
 - *A Market Tells a Thousand Words*
 - *The Times They Are a-Changin'—Or Are They?*
 
+## Update the Meet the Team page
+
+1. Replace the academic year and update each portfolio in [content/team.ts](content/team.ts) from the approved roster. Keep section IDs stable for shared jump links. List leads before other members. The Presidential section uses `featuredCount: 2` to display its first two profiles together.
+2. Save approved headshots in `public/team/` with lowercase, hyphenated filenames and set each member’s `headshot` to its `/team/` URL. Preview the square crop. Leave `headshot` out to show initials.
+3. Add `bio` and `linkedIn` only when approved for publication. Use a full `https://www.linkedin.com/in/…` profile URL.
+4. Preview `/team` on desktop and mobile. Check each section, its jump link, and the portrait crops. Run `npm run lint` and `npm run build`.
+
+### 2026–2027 roster handoff
+
+- The page uses the requested portfolio order and moves both Presidential and Events leads before their teammates. All 34 profiles have headshots from the supplied photo folder. Bios and LinkedIn URLs await approved content.
+- Research Lab uses **Research Analyst**, as requested. Wix lists the same nine people as **Research Associate** and publishes no subgroup headings.
+- **Nikolas Kravariotis-Escuer** follows Wix and the original photo filename. The shorter AVIF filename drops **-Escuer**. **Steffen Tan** follows his supplied photo filename. Wix displays **Stefan tan**.
+- **Matheus Lima** and **Jireh Mirembe** follow the Wix display names. Their source filenames use **Matheus Ezequiel** and **Mirembe Jireh**, respectively.
+- **Kezia Wijaya** is the only Strategic Partnerships Director listed on Wix or identified in the supplied photos. **George Li** uses Wix’s **Website Director** title. The homepage credit uses **Website Developer/Director**. [EPS Wix team roster](https://epsubc.wixsite.com/home/team)
+
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
 ## Learn More

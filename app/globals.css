@@ -698,7 +698,8 @@ details[open] .disclosure-icon svg:last-child {
     grid-row: 2;
     width: 100%;
     justify-content: space-between;
-    gap: 9px;
+    flex-wrap: wrap;
+    gap: 0 clamp(5px, 1.5vw, 9px);
     margin-top: 5px;
   }
 
