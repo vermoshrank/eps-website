@@ -82,15 +82,20 @@
 }
 
 .hero h1 {
+  color: white;
   font-family: var(--hero-serif);
   font-weight: 400;
-  font-size: clamp(3.9rem, 7.25vw, 7.95rem);
+  font-size: clamp(2.25rem, 5.6vw, 6.5rem);
   line-height: .97;
   letter-spacing: -.038em;
 }
 
 .hero h1 span {
   display: block;
+}
+
+.hero-title-gold {
+  color: var(--gold);
 }
 
 .hero-title-accent {
@@ -338,10 +343,6 @@
     min-height: clamp(565px, 77svh, 720px);
   }
 
-  .hero h1 {
-    font-size: clamp(3rem, 7.1vw, 4.6rem);
-  }
-
   .hero-kicker {
     gap: 9px;
     letter-spacing: .12em;
@@ -375,7 +376,7 @@
   }
 
   .hero h1 {
-    font-size: clamp(3.05rem, 12.4vw, 5.5rem);
+    font-size: clamp(2.25rem, 11.4vw, 4.8rem);
   }
 
   .hero-description {

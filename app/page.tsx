@@ -173,7 +173,7 @@ export default function Home() {
               <a href={`mailto:${contacts.partnerships}`}>Partner With Us<Icon name="arrow" size={14} /></a>
             </div>
           </div>
-          <p className="credit">Built and maintained by George Li, Website Developer/Director 2026–2027.</p>
+          <p className="credit">Built and Maintained by George Li, Website Director and Developer, 2026–2027.</p>
         </div>
       </footer>
     </div>

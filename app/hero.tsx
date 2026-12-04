@@ -9,11 +9,11 @@ export function Hero({ recruitmentOpen }: { recruitmentOpen: boolean }) {
           <p className="eyebrow hero-kicker"><span className="rule" />University of British Columbia</p>
           {/* Explicit spaces keep the words separated in the heading's text. */}
           <h1 id="hero-title">
-            <span>How do we</span>{" "}
-            <span>decide what</span>{" "}
-            <span className="hero-title-accent">matters?</span>
+            <span>Economic theory</span>{" "}
+            <span className="hero-title-gold">&amp; Philosophy</span>{" "}
+            <span className="hero-title-accent">Society</span>
           </h1>
-          <p className="hero-description">The UBC Economic theory &amp; Philosophy Society is a student community exploring the ideas behind the choices we make.</p>
+          <p className="hero-description">Intellectually-driven student society focused on exploring and exchanging ideas.</p>
           <div className="hero-actions">
             <a className="button light-button" href="#join">{recruitmentOpen ? "Apply" : "How to Join"}</a>
             <a className="text-link" href="#programs">Explore EPS</a>
