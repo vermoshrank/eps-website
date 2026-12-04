@@ -10,6 +10,14 @@ export type Article = {
 
 const entries: Article[] = [
   {
+    slug: "baumols-cost-disease",
+    title: "Productivity Comes with a Service Charge: How Baumol’s Cost Disease Drives up Your Costs",
+    authors: ["Benjamin Seethalter"],
+    publishedOn: "2026-12-04",
+    summary: "Why does dining out keep getting more expensive? Benjamin Seethaler uses Baumol’s cost disease to explain how productivity gains in one industry can raise prices in labour-intensive services.",
+    pdf: "/articles/baumols-cost-disease.pdf",
+  },
+  {
     slug: "housing-affordability",
     title: "Can Supply Side Subsidies Bring Back Housing Affordability?",
     authors: ["Benjamin Seethaler", "Shaunak Marde"],
