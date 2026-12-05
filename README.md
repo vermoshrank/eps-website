@@ -37,24 +37,12 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 3. If EPS has an approved cover, add the image under `public/articles/` and include a `cover` field with `src` and descriptive `alt` text. The archive uses the EPS logo when the `cover` field is omitted.
 4. Run `npm run lint` and `npm run build`. Preview `/articles`, open the title, and check **Open PDF**. The archive lists articles newest first.
 
-### Migration handoff
-
-All five articles from the original [EPS archive](https://epsubc.wixsite.com/home/articles) have been migrated with their original bylines and publication dates.
-
 ## Update the Meet the Team page
 
 1. Replace the academic year and update each portfolio in [content/team.ts](content/team.ts) from the approved roster. Keep section IDs stable for shared jump links. List leads before other members. The Presidential section uses `featuredCount: 2` to display its first two profiles together.
 2. Save approved headshots in `public/team/` with lowercase, hyphenated filenames and set each member’s `headshot` to its `/team/` URL. Preview the square crop. Leave `headshot` out to show initials.
 3. Add `bio` and `linkedIn` only when approved for publication. Use a full `https://www.linkedin.com/in/…` profile URL.
 4. Preview `/team` on desktop and mobile. Check each section, its jump link, and the portrait crops. Run `npm run lint` and `npm run build`.
-
-### 2026–2027 roster handoff
-
-- The page uses the requested portfolio order and moves both Presidential and Events leads before their teammates. All 34 profiles have headshots from the supplied photo folder. Bios and LinkedIn URLs await approved content.
-- Research Lab uses **Research Analyst**, as requested. Wix lists the same nine people as **Research Associate** and publishes no subgroup headings.
-- **Nikolas Kravariotis-Escuer** follows Wix and the original photo filename. The shorter AVIF filename drops **-Escuer**. **Steffen Tan** follows his supplied photo filename. Wix displays **Stefan tan**.
-- **Matheus Lima** and **Jireh Mirembe** follow the Wix display names. Their source filenames use **Matheus Ezequiel** and **Mirembe Jireh**, respectively.
-- **Kezia Wijaya** is the only Strategic Partnerships Director listed on Wix or identified in the supplied photos. **George Li** uses Wix’s **Website Director** title. The homepage credit uses **Website Developer/Director**. [EPS Wix team roster](https://epsubc.wixsite.com/home/team)
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
@@ -67,8 +55,3 @@ To learn more about Next.js, take a look at the following resources:
 
 You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
