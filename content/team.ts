@@ -221,6 +221,11 @@ export const teamRoster: { academicYear: string; sections: readonly TeamSection[
           role: "Strategic Partnerships Director",
           headshot: "/team/kezia-wijaya.avif",
         },
+        {
+          name: "Sougui Abakar",
+          role: "Strategic Partnerships Director",
+          headshot: "/team/sougui-abakar.avif",
+        },
       ],
     },
   ],
