@@ -16,6 +16,7 @@ const entries: Article[] = [
     publishedOn: "2026-12-04",
     summary: "Why does dining out keep getting more expensive? Benjamin Seethaler uses Baumol’s cost disease to explain how productivity gains in one industry can raise prices in labour-intensive services.",
     pdf: "/articles/baumols-cost-disease.pdf",
+    cover: { src: "/articles/baumols-cost-disease-cover.png", alt: "Plated dinner and wine on a candlelit restaurant table" },
   },
   {
     slug: "housing-affordability",
@@ -24,6 +25,7 @@ const entries: Article[] = [
     publishedOn: "2026-11-21",
     summary: "Benjamin Seethaler and Shaunak Marde debate whether government subsidies can make rental housing more affordable and whether zoning reform alone can deliver enough new homes.",
     pdf: "/articles/housing-affordability.pdf",
+    cover: { src: "/articles/housing-affordability-cover.jpg", alt: "Illustration of houses beneath an upward-trending price line" },
   },
   {
     slug: "a-costly-fomo",
@@ -41,6 +43,7 @@ const entries: Article[] = [
     publishedOn: "2026-11-06",
     summary: "What does it mean to say that the present king of France is bald when France has no king? Nikolas Kravariotis-Escuer explains how Bertrand Russell uses logic to make sense of claims about things that don’t exist.",
     pdf: "/articles/russells-theory-of-descriptions.pdf",
+    cover: { src: "/articles/russells-theory-of-descriptions-cover.png", alt: "Black-and-white portrait of Bertrand Russell" },
   },
   {
     slug: "a-market-tells-a-thousand-words",
