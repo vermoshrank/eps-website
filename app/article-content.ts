@@ -65,8 +65,10 @@ const entries: Article[] = [
   },
 ];
 
+// Collect route slugs and reject duplicates before exporting the archive.
 if (new Set(entries.map(({ slug }) => slug)).size !== entries.length) {
   throw new Error("Each EPS article must have a unique slug.");
 }
 
+// Sort the archive newest first by its ISO publication dates.
 export const articles = entries.toSorted((a, b) => b.publishedOn.localeCompare(a.publishedOn));

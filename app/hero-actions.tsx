@@ -2,6 +2,7 @@
 
 import { type PointerEvent, type ReactNode, useRef } from "react";
 
+// Wrap hero links with touch-specific press feedback.
 export function HeroActions({ children }: { children: ReactNode }) {
   const touchTarget = useRef<HTMLAnchorElement | null>(null);
 

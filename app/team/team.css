@@ -1,3 +1,4 @@
+/* Roster page spacing and introduction banner. */
 .team-main {
   padding-bottom: clamp(4rem, 8vw, 7rem);
 }
@@ -20,6 +21,7 @@
   color: var(--tint);
 }
 
+/* Portfolio jump links and their focus states. */
 .team-jumps {
   margin-top: clamp(1rem, 2.2vw, 2rem);
   border-block: 1px solid var(--line);
@@ -52,6 +54,7 @@
   text-decoration-color: currentColor;
 }
 
+/* Section headings and spacing between member grids. */
 .team-section {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -73,6 +76,7 @@
   min-width: 0;
 }
 
+/* Member cards with a separate two-column layout for featured members. */
 .team-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 10.75rem), 1fr));
@@ -89,6 +93,7 @@
   overflow-wrap: anywhere;
 }
 
+/* Square headshots and their initials fallback. */
 .team-headshot {
   position: relative;
   display: grid;
@@ -108,6 +113,7 @@
   font: 500 clamp(2rem, 5vw, 3.5rem)/1 var(--serif);
 }
 
+/* Member names, roles, bios, and profile links. */
 .team-grid h3 {
   margin-top: .65rem;
   font-size: clamp(1.15rem, 1rem + .55vw, 1.55rem);
@@ -134,12 +140,14 @@
   font-size: .875rem;
 }
 
+/* Place portfolio headings beside their rosters on wide screens. */
 @media (min-width: 60rem) {
   .team-section {
     grid-template-columns: minmax(0, clamp(14.5rem, 18vw, 16rem)) minmax(0, 1fr);
   }
 }
 
+/* Use two columns for jump links and member cards on small screens. */
 @media (max-width: 34rem) {
   .team-jumps ul {
     display: grid;

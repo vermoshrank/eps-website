@@ -1,5 +1,6 @@
 /* Keep content that receives keyboard focus immediately visible. */
 @media screen and (prefers-reduced-motion: no-preference) {
+  /* One-time section reveals start from different states depending on initial visibility. */
   [data-reveal="pending"]:not(:focus-within) {
     opacity: 0;
     transform: translateY(var(--reveal-offset, 16px));
@@ -14,11 +15,13 @@
     transition-delay: var(--reveal-delay, 0ms);
   }
 
+  /* Fade the events and FAQ panels in place. */
   .events-inner[data-reveal],
   .questions[data-reveal] {
     --reveal-offset: 0px;
   }
 
+  /* Program cards fade in each time they enter the viewport. */
   [data-program-reveal="waiting"]:not(:focus-within) {
     opacity: 0;
   }

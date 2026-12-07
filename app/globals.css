@@ -100,6 +100,7 @@ p {
   padding-block: clamp(62px, 6vw, 94px);
 }
 
+/* Bring the skip link into view when it receives focus. */
 .skip-link {
   position: fixed;
   z-index: 10;
@@ -123,6 +124,7 @@ p {
   pointer-events: none;
 }
 
+/* Sticky header and its scroll-dependent shadow. */
 .masthead {
   position: sticky;
   top: 0;
@@ -151,6 +153,7 @@ p {
   min-height: 84px;
 }
 
+/* Footer logo and club name. */
 .brand {
   display: inline-flex;
   align-items: center;
@@ -172,6 +175,7 @@ p {
   line-height: 1.2;
 }
 
+/* Header navigation and Instagram link. */
 .masthead nav {
   display: flex;
   align-items: center;
@@ -225,7 +229,7 @@ p {
   font-weight: 600;
 }
 
-/* Homepage sections */
+/* Mission band and two-column introduction. */
 .mission-band {
   background: var(--maroon);
   color: var(--paper);
@@ -258,6 +262,7 @@ p {
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
+/* Program cards and separators. */
 .program-grid {
   margin-top: clamp(32px, 3.6vw, 54px);
 }
@@ -292,6 +297,7 @@ p {
   color: var(--muted);
 }
 
+/* Upcoming event panel and its two-column layout. */
 .events-inner {
   display: grid;
   grid-template-columns: 1fr 1.1fr;
@@ -302,11 +308,13 @@ p {
   background: var(--tint);
 }
 
+/* Align the articles link with the card text in the stacked layout. */
 .program-articles-link {
   grid-column: 2;
   margin-top: 8px;
 }
 
+/* Event panel heading and details. */
 .events-title {
   display: flex;
   align-items: center;
@@ -326,6 +334,7 @@ p {
   margin-bottom: 6px;
 }
 
+/* Instagram gallery heading and card layout. */
 .section-heading {
   display: flex;
   justify-content: space-between;
@@ -380,6 +389,7 @@ p {
   max-width: 30ch;
 }
 
+/* FAQ band and layout shared with the recruitment section. */
 .faq-band {
   background: var(--tint);
   border-block: 1px solid var(--line);
@@ -397,6 +407,7 @@ p {
   font-size: clamp(2.2rem, 3.2vw, 3.15rem);
 }
 
+/* Question rows and native disclosure controls. */
 .questions {
   border-top: 1px solid var(--stone);
 }
@@ -443,6 +454,7 @@ details[open] .disclosure-icon svg:last-child {
   margin: 0 25px 20px 2px;
 }
 
+/* Recruitment band and application links. */
 .join-band {
   background: var(--maroon);
   color: var(--paper);
@@ -524,6 +536,7 @@ details[open] .disclosure-icon svg:last-child {
   }
 }
 
+/* Smooth anchor scrolling and shared header and button transitions. */
 @media (prefers-reduced-motion: no-preference) {
   html:not(:has(.skip-link:focus)) {
     scroll-behavior: smooth;
@@ -542,6 +555,7 @@ details[open] .disclosure-icon svg:last-child {
   }
 }
 
+/* Slide the mobile header offscreen when the scroll tracker hides it. */
 @media (prefers-reduced-motion: no-preference) and (max-width: 680px) {
   .masthead {
     transition: transform 200ms var(--ease-out);
@@ -557,8 +571,8 @@ details[open] .disclosure-icon svg:last-child {
   }
 }
 
+/* Animate native FAQ disclosures where the browser supports it. */
 @media (prefers-reduced-motion: no-preference) {
-  /* Animate native FAQ disclosures where the browser supports it. */
   @supports selector(details::details-content) and (transition-behavior: allow-discrete) {
     .questions details::details-content {
       display: grid;
@@ -586,6 +600,7 @@ details[open] .disclosure-icon svg:last-child {
   }
 }
 
+/* Slightly zoom Instagram thumbnails on hover. */
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .post-image img {
     transition: transform 180ms var(--ease-out);
@@ -596,7 +611,7 @@ details[open] .disclosure-icon svg:last-child {
   }
 }
 
-/* Responsive layout */
+/* Tighten page gutters and header and footer spacing at medium widths. */
 @media (max-width: 900px) {
   .wrap {
     width: 90%;
@@ -611,6 +626,7 @@ details[open] .disclosure-icon svg:last-child {
   }
 }
 
+/* Fit navigation and section layouts to small screens. */
 @media (max-width: 680px) {
   :root {
     --masthead-height: 107px;

@@ -2,10 +2,12 @@
 
 import { type ReactNode, useEffect, useRef } from "react";
 
+// Wrap the shared header with sticky scroll behavior and height tracking.
 export function StickyMasthead({ children }: { children: ReactNode }) {
   const mastheadRef = useRef<HTMLElement>(null);
   const markerRef = useRef<HTMLDivElement>(null);
 
+  // Measure the header and connect its scroll and resize listeners.
   useEffect(() => {
     const masthead = mastheadRef.current;
     const marker = markerRef.current;
@@ -50,6 +52,7 @@ export function StickyMasthead({ children }: { children: ReactNode }) {
     });
     scrollObserver.observe(marker);
 
+    // Disconnect observers and remove the height override on unmount.
     return () => {
       window.removeEventListener("scroll", updateVisibility);
       mobile.removeEventListener("change", updateVisibility);
@@ -61,6 +64,7 @@ export function StickyMasthead({ children }: { children: ReactNode }) {
 
   return (
     <>
+      {/* The marker determines when the sticky header gains a shadow. */}
       <div className="masthead-scroll-marker" ref={markerRef} aria-hidden="true" />
       <header className="masthead" ref={mastheadRef}>{children}</header>
     </>

@@ -27,6 +27,7 @@ const programs = [
   },
 ] as const;
 
+// Link the footer wordmark back to the top of the homepage.
 function Brand() {
   return (
     <a className="brand" href="#top" aria-label="UBC Economic theory & Philosophy Society, back to top">
@@ -36,23 +37,29 @@ function Brand() {
   );
 }
 
+// Link to the club's Instagram with a shared external-link icon.
 function InstagramLink({ children }: { children: React.ReactNode }) {
   return <a className="text-link" href={contacts.instagram}>{children}<Icon name="external" size={15} /></a>;
 }
 
+// Point visitors to Instagram when there is no upcoming event to show.
 function EventAnnouncements() {
   return <p>Our next event hasn’t been announced yet. Find dates and RSVP details on <a className="inline-link" href={contacts.instagram}>@epsubc</a>.</p>;
 }
 
+// Find the earliest event that has yet to start.
 async function getNextEvent() {
   // Evaluate nonempty schedules at request time so a past event never stays featured.
   await connection();
   const now = Date.now();
   return announcements.events
+    // Retain events that start now or in the future.
     .filter((event) => Date.parse(event.startsAt) >= now)
+    // Sort by start time so the first result is the next event.
     .sort((a, b) => Date.parse(a.startsAt) - Date.parse(b.startsAt))[0];
 }
 
+// Render the next event's details or the announcement fallback.
 async function NextEvent() {
   const next = await getNextEvent();
   if (!next) return <EventAnnouncements />;
@@ -76,6 +83,7 @@ const questions = [
   { question: "Where do you announce recruitment?", answer: <>We announce openings on <a className="inline-link" href={contacts.instagram}>Instagram</a>. Visit <a className="inline-link" href="#join">How to Join</a> for the application link when a cycle opens.</> },
 ];
 
+// Assemble the public homepage with current event and recruitment information.
 export default function Home() {
   const { recruitment } = announcements;
   return (
@@ -84,9 +92,11 @@ export default function Home() {
 
       {/* The skip link can focus main without adding it to the tab order. */}
       <main id="main" tabIndex={-1}>
+        {/* Introduce EPS and initialize scroll reveals for the sections below. */}
         <Hero recruitmentOpen={Boolean(recruitment)} />
         <SectionReveals />
 
+        {/* Club mission and discussion values. */}
         <section className="mission-band" id="mission" aria-labelledby="mission-heading">
           <div className="wrap mission-inner" data-reveal="">
             <h2 id="mission-heading">Our mission</h2>
@@ -94,9 +104,11 @@ export default function Home() {
           </div>
         </section>
 
+        {/* Program overview. */}
         <section className="wrap programs section-space" id="programs" aria-labelledby="programs-heading">
           <h2 id="programs-heading" data-program-reveal="">What We Do</h2>
           <div className="program-grid">
+            {/* Render a card for each program and link academic content to the archive. */}
             {programs.map((program) => (
               <article key={program.name} data-program-reveal="">
                 <Icon name={program.icon} size={32} />
@@ -109,6 +121,7 @@ export default function Home() {
           </div>
         </section>
 
+        {/* Upcoming event or announcement fallback. */}
         <section className="wrap events" id="events" aria-labelledby="events-heading">
           <div className="events-inner" data-reveal="">
             <div className="events-title"><Icon name="calendar" size={27} /><h2 id="events-heading">Upcoming Events</h2></div>
@@ -117,12 +130,14 @@ export default function Home() {
           </div>
         </section>
 
+        {/* Selected Instagram posts and the club profile link. */}
         <section className="wrap gallery section-space" id="instagram" aria-labelledby="instagram-heading">
           <div className="section-heading" data-reveal="">
             <h2 id="instagram-heading">From Our Instagram</h2>
             <InstagramLink>Follow @epsubc</InstagramLink>
           </div>
           <div className="post-grid">
+            {/* Turn each thumbnail and caption into a link to its original post. */}
             {instagramPosts.map((post) => (
               <a className="post" key={post.url} href={post.url} data-reveal="">
                 <div className="post-image">
@@ -137,10 +152,11 @@ export default function Home() {
           </div>
         </section>
 
+        {/* Common questions about events, research, and recruitment. */}
         <section className="faq-band" id="faq" aria-labelledby="faq-heading">
           <div className="wrap faq-inner">
             <h2 id="faq-heading" data-reveal="">Frequently asked<br className="desktop-break" /> questions</h2>
-            {/* Native disclosures toggle the answers and support keyboard input. */}
+            {/* Render each answer in a keyboard-accessible native disclosure. */}
             <div className="questions" data-reveal="">{questions.map(({ question, answer }) => (
               <details key={question}>
                 <summary>{question}<span className="disclosure-icon"><Icon name="plus" size={17} /><Icon name="minus" size={17} /></span></summary>
@@ -163,6 +179,7 @@ export default function Home() {
         </section>
       </main>
 
+      {/* Contact links and site credit. */}
       <footer>
         <div className="wrap" data-reveal="">
           <div className="footer-main">

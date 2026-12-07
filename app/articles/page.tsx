@@ -10,15 +10,18 @@ export const metadata: Metadata = {
   description: "Read essays on economics and philosophy from the UBC EPS Academic team.",
 };
 
+// Render the published article archive or its empty state.
 export default function ArticlesPage() {
   return (
     <>
+      {/* Archive title and description. */}
       <header className="archive-heading">
         <h1>Articles</h1>
         <p>Essays on economics and philosophy from the EPS Academic team.</p>
       </header>
       {articles.length ? (
         <ul className="article-list">
+          {/* Render each published article with its cover, byline, and summary. */}
           {articles.map((article) => (
             <li key={article.slug}>
               <article className="archive-entry">

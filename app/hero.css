@@ -1,3 +1,4 @@
+/* Locally hosted Playfair Display font faces. */
 @font-face {
   font-family: "EPS Playfair Display";
   src: url("/fonts/playfair-display-normal.woff2") format("woff2");
@@ -14,6 +15,7 @@
   font-display: swap;
 }
 
+/* Hero colors, outer spacing, and focus contrast. */
 .hero {
   --hero-wine: #601e30;
   --hero-cream: #fff8eb;
@@ -47,6 +49,7 @@
   opacity: .046;
 }
 
+/* Two-column layout that keeps the copy above the artwork layers. */
 .hero-inner {
   display: grid;
   grid-template-columns: .94fr 1.06fr;
@@ -61,6 +64,7 @@
   z-index: 2;
 }
 
+/* University label and its leading rule. */
 .hero-kicker {
   display: flex;
   align-items: center;
@@ -81,6 +85,7 @@
   background: #d7a990;
 }
 
+/* Three-line title and its color accents. */
 .hero h1 {
   color: white;
   font-family: var(--hero-serif);
@@ -102,6 +107,7 @@
   color: var(--hero-rose);
 }
 
+/* Introductory copy with a limited line length. */
 .hero-description {
   font-size: clamp(1rem, 1.24vw, 1.21rem);
   line-height: 1.55;
@@ -110,6 +116,7 @@
   margin-top: clamp(22px, 2.05vw, 35px);
 }
 
+/* Let the action links wrap on narrow layouts. */
 .hero-actions {
   display: flex;
   align-items: center;
@@ -169,6 +176,7 @@
   opacity: .92;
 }
 
+/* Center the sculpture within the diagram layers. */
 .bust-wrap {
   position: absolute;
   inset: 4% 16% 4%;
@@ -183,6 +191,7 @@
   filter: saturate(.72);
 }
 
+/* Position the pause control in the corner of the artwork. */
 .hero .motion-button {
   width: 44px;
   height: 44px;
@@ -206,6 +215,7 @@
   border-radius: 50%;
 }
 
+/* Motion for the compass loop, sculpture drift, and text entrance. */
 @keyframes hero-compass-turn {
   to {
     transform: rotate(360deg);
@@ -235,6 +245,7 @@
   }
 }
 
+/* Primary button and secondary text link. */
 .hero .light-button {
   min-height: 50px;
   padding: 12px 30px;
@@ -253,6 +264,7 @@
   text-underline-offset: 6px;
 }
 
+/* Hover feedback for fine pointers. */
 @media (hover: hover) and (pointer: fine) {
   .hero .light-button:hover {
     background: var(--hero-rose);
@@ -267,6 +279,7 @@
   }
 }
 
+/* Enable artwork loops, text entrances, and transitions when motion is allowed. */
 @media (prefers-reduced-motion: no-preference) {
   .art-board .outer-compass {
     animation: hero-compass-turn 140s linear infinite;
@@ -302,6 +315,7 @@
     animation-delay: 205ms;
   }
 
+  /* Ease visual changes on the action links and pause control. */
   .hero .light-button {
     transition: background-color .2s, transform .2s;
   }
@@ -315,6 +329,7 @@
   }
 }
 
+/* Lift the primary button on hover and reset it on press. */
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .hero .light-button:hover {
     transform: translateY(-2px);
@@ -332,7 +347,7 @@
   }
 }
 
-/* Responsive hero layout */
+/* Tighten spacing and rebalance the columns at medium widths. */
 @media (max-width: 920px) {
   .hero {
     --hero-gutter: 5vw;
@@ -357,6 +372,7 @@
   }
 }
 
+/* Stack the artwork under the copy on small screens. */
 @media (max-width: 680px) {
   .hero {
     --hero-gutter: clamp(20px, 6vw, 36px);

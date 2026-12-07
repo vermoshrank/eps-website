@@ -1,3 +1,4 @@
+/* Main navigation controls, focus rings, and current-page indicators. */
 .masthead .nav-control {
   position: relative;
   display: flex;
@@ -27,6 +28,7 @@
   border-bottom: 1px solid currentColor;
 }
 
+/* Home disclosure trigger and chevron states. */
 .home-nav {
   position: relative;
 }
@@ -55,6 +57,7 @@
   transform: rotate(180deg);
 }
 
+/* Position the dropdown and let it scroll within the available viewport. */
 .home-nav-links {
   position: absolute;
   z-index: 1;
@@ -75,6 +78,7 @@
   border-radius: 8px;
 }
 
+/* Highlight navigation controls on hover with a fine pointer. */
 @media (hover: hover) and (pointer: fine) {
   .masthead .nav-control:hover,
   .masthead .home-nav-links a:hover {
@@ -83,12 +87,14 @@
   }
 }
 
+/* Give the header more room on the narrowest screens. */
 @media (max-width: 360px) {
   .masthead-inner.wrap {
     width: calc(100% - 24px);
   }
 }
 
+/* Use an icon-only Instagram link and tighter navigation at intermediate widths. */
 @media (min-width: 681px) and (max-width: 850px) {
   .masthead .header-instagram span,
   .masthead .header-instagram svg:last-child {
@@ -100,6 +106,7 @@
   }
 }
 
+/* Club mark, EPS wordmark, and full name. */
 .masthead-brand {
   display: inline-flex;
   align-items: center;

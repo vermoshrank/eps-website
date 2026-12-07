@@ -25,6 +25,7 @@ export const metadata: Metadata = {
     "Explore economic theory, game theory, philosophy, and ethics with UBC students through articles, events, and the EPS Research Lab.",
 };
 
+// Set the document language and expose the shared fonts to every page.
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en-CA" className={`${openSans.variable} ${playfair.variable}`}>

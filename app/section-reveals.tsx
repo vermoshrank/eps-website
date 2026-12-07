@@ -3,11 +3,14 @@
 import { useLayoutEffect } from "react";
 import "./section-reveals.css";
 
+// Attach scroll reveals to the homepage sections and program cards.
 export default function SectionReveals() {
+  // Set initial reveal states before the browser paints.
   useLayoutEffect(() => {
     if (!("IntersectionObserver" in window)) return;
 
     const pending = new Set<HTMLElement>();
+    // Update reveal states as items enter or leave the viewport.
     const observer = new IntersectionObserver((entries) => {
       for (const { target, isIntersecting } of entries) {
         if (!(target instanceof HTMLElement)) continue;
@@ -29,6 +32,7 @@ export default function SectionReveals() {
     const initialTarget = document.querySelector(":target");
     const viewportBottom = document.documentElement.clientHeight;
     const targets = document.querySelectorAll<HTMLElement>('[data-reveal=""]');
+    // Measure each target before writing any reveal state to the DOM.
     const positions = Array.from(targets, (target) => ({
       target,
       bounds: target.getBoundingClientRect(),
@@ -46,6 +50,7 @@ export default function SectionReveals() {
     const programItems = document.querySelectorAll<HTMLElement>("[data-program-reveal]");
     for (const item of programItems) observer.observe(item);
 
+    // Disconnect the observer and clear any reusable reveal states.
     return () => {
       observer.disconnect();
       for (const target of pending) target.dataset.reveal = "";
