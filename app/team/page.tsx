@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { teamRoster, type TeamMember } from "@/content/team";
+import { Icon } from "../icons";
 import { SiteHeader } from "../site-header";
 import { TeamHeadshot } from "./team-headshot";
 import "./team.css";
@@ -23,14 +24,22 @@ function MemberGrid({
       {members.map(({ name, role, headshot, bio, linkedIn }) => (
         <li key={name}>
           <TeamHeadshot name={name} src={headshot} eager={featured} />
-          <h3>{name}</h3>
+          <div className="team-name">
+            <h3>{name}</h3>
+            {linkedIn && (
+              <a
+                className="team-link"
+                href={linkedIn}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`LinkedIn profile for ${name} (opens in a new tab)`}
+              >
+                <Icon name="linkedin" size={24} />
+              </a>
+            )}
+          </div>
           <p className="team-role">{role}</p>
           {bio && <p className="team-bio">{bio}</p>}
-          {linkedIn && (
-            <a className="team-link inline-link" href={linkedIn} aria-label={`LinkedIn profile for ${name}`}>
-              LinkedIn
-            </a>
-          )}
         </li>
       ))}
     </ul>
