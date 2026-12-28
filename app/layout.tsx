@@ -22,7 +22,7 @@ const playfair = localFont({
 export const metadata: Metadata = {
   title: "UBC Economic theory & Philosophy Society (EPS)",
   description:
-    "Explore economic theory, game theory, philosophy, and ethics with UBC students through articles, events, and the EPS Research Lab.",
+    "Explore economic theory, game theory, philosophy, and ethics with UBC students through articles, podcasts, events, and the EPS Research Lab.",
 };
 
 // Set the document language and expose the shared fonts to every page.

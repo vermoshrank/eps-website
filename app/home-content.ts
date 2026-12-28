@@ -5,6 +5,13 @@ export const contacts = {
   partnerships: "eps.execs.finance@gmail.com",
 } as const;
 
+const spotifyShowId = "2QDdoWMDXdkZvnHTD0Wblm";
+export const podcast = {
+  title: "Penny For Your Thoughts",
+  url: `https://open.spotify.com/show/${spotifyShowId}`,
+  embedUrl: `https://open.spotify.com/embed/show/${spotifyShowId}`,
+} as const;
+
 export type ClubEvent = {
   title: string;
   startsAt: string; // ISO 8601 with the Vancouver offset, e.g. -08:00 in winter.

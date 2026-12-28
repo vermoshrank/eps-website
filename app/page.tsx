@@ -3,7 +3,7 @@ import Link from "next/link";
 import { connection } from "next/server";
 import { Suspense } from "react";
 import { Hero } from "./hero";
-import { announcements, contacts, instagramPosts } from "./home-content";
+import { announcements, contacts, instagramPosts, podcast } from "./home-content";
 import { Icon } from "./icons";
 import SectionReveals from "./section-reveals";
 import { SiteHeader } from "./site-header";
@@ -13,7 +13,7 @@ const programs = [
   {
     name: "Academic Content",
     icon: "book",
-    description: "Read an article, listen to a podcast, or take a side in a debate. Our educational posts unpack ideas one question at a time.",
+    description: <>Read an article, <a className="inline-link" href="#podcast">listen to a podcast</a>, or take a side in a debate. Our educational posts unpack ideas one question at a time.</>,
   },
   {
     name: "Events",
@@ -31,7 +31,7 @@ const programs = [
 function Brand() {
   return (
     <a className="brand" href="#top" aria-label="UBC Economic theory & Philosophy Society, back to top">
-      <Image src="/eps/society-mark.png" width={39} height={42} alt="" />
+      <Image src="/images/eps-mark.png" width={340} height={424} sizes="(max-width: 680px) 32px, 39px" alt="" />
       <span>UBC Economic theory<br />&amp; Philosophy Society</span>
     </a>
   );
@@ -128,6 +128,24 @@ export default function Home() {
             {/* The calendar lookup can finish independently of the rest of the page. */}
             {announcements.events.length ? <Suspense fallback={<p>Checking the event calendar…</p>}><NextEvent /></Suspense> : <EventAnnouncements />}
           </div>
+        </section>
+
+        <section className="wrap podcast" id="podcast" aria-labelledby="podcast-heading">
+          <div>
+            <h2 id="podcast-heading">{podcast.title}</h2>
+            <p>Are people in wealthier countries happier? In our first podcast episode, Thomas Siggers and UBC economist Dr. John F. Helliwell explore the findings of the World Happiness Report.</p>
+            <a className="text-link" href={podcast.url} target="_blank" rel="noopener noreferrer">
+              All episodes on Spotify<span className="sr-only"> in a new tab</span><Icon name="external" size={15} />
+            </a>
+          </div>
+          <iframe
+            title={`${podcast.title} podcast on Spotify`}
+            src={podcast.embedUrl}
+            width="100%"
+            height="352"
+            loading="lazy"
+            allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+          />
         </section>
 
         {/* Selected Instagram posts and the club profile link. */}

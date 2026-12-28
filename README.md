@@ -37,6 +37,15 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 3. If EPS has an approved cover, add the image under `public/articles/` and include a `cover` field with `src` and descriptive `alt` text. The archive uses the EPS logo when the `cover` field is omitted.
 4. Run `npm run lint` and `npm run build`. Preview `/articles`, open the title, and check **Open PDF**. The archive lists articles newest first.
 
+## Change the homepage podcast
+
+1. Copy the new podcast show's Spotify link. In a link like `https://open.spotify.com/show/2QDdoWMDXdkZvnHTD0Wblm?si=...`, the show ID is `2QDdoWMDXdkZvnHTD0Wblm`. Copy only the part after `/show/` and before any `?`.
+2. In [app/home-content.ts](app/home-content.ts), replace `spotifyShowId` with the new ID and set `podcast.title` to the new show name. The ID updates both the embedded player and the **All episodes on Spotify** link.
+3. In [app/page.tsx](app/page.tsx), update the introductory paragraph in the section with `id="podcast"` to match the new show. This text is maintained separately from Spotify.
+4. Run `npm run dev` and open [the homepage podcast section](http://localhost:3000/#podcast). Check that the heading and player show the new podcast and that the Spotify link opens its show page in a new tab.
+
+Episodes published to the same Spotify show appear in the embed automatically. Edit the homepage paragraph if you want to highlight a different episode.
+
 ## Update the Meet the Team page
 
 1. Replace the academic year and update each portfolio in [content/team.ts](content/team.ts) from the approved roster. Keep section IDs stable for shared jump links. List leads before other members. The Presidential section uses `featuredCount: 2` to display its first two profiles together.

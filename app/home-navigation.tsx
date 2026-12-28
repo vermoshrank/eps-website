@@ -8,6 +8,7 @@ const homeSections = [
   { label: "About", hash: "#mission" },
   { label: "What We Do", hash: "#programs" },
   { label: "Events", hash: "#events" },
+  { label: "Podcast", hash: "#podcast" },
   { label: "FAQ", hash: "#faq" },
 ];
 

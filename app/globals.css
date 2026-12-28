@@ -293,6 +293,7 @@ p {
 
 .program-grid p,
 .events p,
+.podcast p,
 .questions p {
   color: var(--muted);
 }
@@ -332,6 +333,28 @@ p {
 .event-details h3 {
   font-size: 1.5rem;
   margin-bottom: 6px;
+}
+
+/* Keep the show introduction beside the Spotify player on wide screens. */
+.podcast {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  align-items: center;
+  gap: 24px 7%;
+  margin-top: clamp(62px, 6vw, 94px);
+}
+
+.podcast h2 {
+  text-wrap: balance;
+}
+
+.podcast p {
+  max-width: 60ch;
+  margin-block: 18px 8px;
+}
+
+.podcast iframe {
+  border-radius: 12px;
 }
 
 /* Instagram gallery heading and card layout. */
@@ -619,6 +642,10 @@ details[open] .disclosure-icon svg:last-child {
 
   .masthead-inner {
     gap: 26px;
+  }
+
+  .podcast {
+    grid-template-columns: 1fr;
   }
 
   .footer-links {
