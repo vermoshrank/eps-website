@@ -9,7 +9,7 @@ export type TeamMember = {
 type TeamSection = {
   id: string;
   name: string;
-  featuredCount?: number;
+  eagerHeadshotCount?: number;
   members: readonly TeamMember[];
 };
 
@@ -19,7 +19,7 @@ export const teamRoster: { academicYear: string; sections: readonly TeamSection[
     {
       id: "presidential",
       name: "Presidential",
-      featuredCount: 2,
+      eagerHeadshotCount: 2,
       members: [
         {
           name: "Anson Chan",

@@ -50,7 +50,7 @@
   text-decoration-color: currentColor;
 }
 
-/* Section headings and spacing between member grids. */
+/* Section headings and roster spacing. */
 .team-section {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -66,22 +66,12 @@
   text-wrap: balance;
 }
 
-.team-members {
-  display: grid;
-  gap: clamp(1.75rem, 3.2vw, 2.75rem);
-  min-width: 0;
-}
-
-/* Member cards with a separate two-column layout for featured members. */
+/* All portfolios use the same responsive member grid. */
 .team-grid {
   display: grid;
+  min-width: 0;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 10.75rem), 1fr));
   gap: clamp(1.5rem, 3vw, 2.5rem) clamp(.875rem, 2vw, 1.5rem);
-}
-
-.team-grid-featured {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  max-width: 43rem;
 }
 
 .team-grid li {
@@ -120,10 +110,6 @@
 
 .team-grid h3 {
   font-size: clamp(1.15rem, 1rem + .55vw, 1.55rem);
-}
-
-.team-grid-featured h3 {
-  font-size: clamp(1.3rem, 1rem + 1vw, 2rem);
 }
 
 .team-role {

@@ -13,17 +13,16 @@ export const metadata: Metadata = {
 // Display a group of team members with optional bios and profile links.
 function MemberGrid({
   members,
-  featured = false,
+  eagerHeadshotCount = 0,
 }: {
   members: readonly TeamMember[];
-  featured?: boolean;
+  eagerHeadshotCount?: number;
 }) {
   return (
-    <ul className={featured ? "team-grid team-grid-featured" : "team-grid"} role="list">
-      {/* Build one card per member and prioritize featured headshots. */}
-      {members.map(({ name, role, headshot, bio, linkedIn }) => (
+    <ul className="team-grid" role="list">
+      {members.map(({ name, role, headshot, bio, linkedIn }, index) => (
         <li key={name}>
-          <TeamHeadshot name={name} src={headshot} eager={featured} />
+          <TeamHeadshot name={name} src={headshot} eager={index < eagerHeadshotCount} />
           <div className="team-name">
             <h3>{name}</h3>
             {linkedIn && (
@@ -73,14 +72,10 @@ export default function TeamPage() {
             </ul>
           </nav>
 
-          {/* Show each portfolio's featured members before the rest of its roster. */}
-          {sections.map(({ id, name, members, featuredCount = 0 }) => (
+          {sections.map(({ id, name, members, eagerHeadshotCount }) => (
             <section className="team-section" key={id} aria-labelledby={id}>
               <h2 id={id} tabIndex={-1}>{name}</h2>
-              <div className="team-members">
-                {featuredCount > 0 && <MemberGrid members={members.slice(0, featuredCount)} featured />}
-                {members.length > featuredCount && <MemberGrid members={members.slice(featuredCount)} />}
-              </div>
+              <MemberGrid members={members} eagerHeadshotCount={eagerHeadshotCount} />
             </section>
           ))}
         </div>
