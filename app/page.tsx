@@ -205,7 +205,7 @@ export default function Home() {
             <div className="footer-links">
               <a href={contacts.instagram}>Instagram<Icon name="external" size={13} /></a>
               <a href={`mailto:${contacts.general}`}>{contacts.general}</a>
-              <a href={`mailto:${contacts.partnerships}`}>Partner With Us<Icon name="arrow" size={14} /></a>
+              <a href="#">Partner With Us<Icon name="arrow" size={14} /></a>
             </div>
           </div>
           <p className="credit">Built and Maintained by George Li, Website Director and Developer, 2026–2027.</p>
