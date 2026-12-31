@@ -1,9 +1,10 @@
+/* Track viewport entry so homepage sections appear once and program cards can fade in again. */
+
 "use client";
 
 import { useLayoutEffect } from "react";
 import "./section-reveals.css";
 
-// Attach scroll reveals to the homepage sections and program cards.
 export default function SectionReveals() {
   // Set initial reveal states before the browser paints.
   useLayoutEffect(() => {

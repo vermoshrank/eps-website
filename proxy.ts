@@ -1,3 +1,5 @@
+/* Check article URLs against published entries so unknown paths return HTTP 404 before streaming. */
+
 import { NextResponse, type NextRequest } from "next/server";
 import { articles } from "@/content/articles";
 

@@ -1,3 +1,5 @@
+/* Define the published articles, enforce unique slugs and order the archive newest first. */
+
 export type Article = {
   slug: string;
   title: string;

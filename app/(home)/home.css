@@ -1,3 +1,5 @@
+/* Lay out the homepage sections below the hero, from the mission statement to the footer. */
+
 .section-space {
   padding-block: clamp(62px, 6vw, 94px);
 }

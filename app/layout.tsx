@@ -1,3 +1,5 @@
+/* Set the document language, default metadata, local fonts and global styles for every route. */
+
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";

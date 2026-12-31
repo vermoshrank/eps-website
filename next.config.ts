@@ -1,7 +1,8 @@
+/* Configure Next.js caching, partial prefetching and Tailwind processing through Turbopack. */
+
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
   experimental: {
     agentFeedback: true,
   },

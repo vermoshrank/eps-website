@@ -1,3 +1,5 @@
+/* List published essays with covers, bylines and summaries that lead readers to each article. */
+
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";

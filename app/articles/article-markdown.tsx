@@ -1,3 +1,5 @@
+/* Read and render article Markdown exports with support for equations, figures and footnotes. */
+
 import { readFileSync } from "node:fs";
 import { basename, join } from "node:path";
 import type { Root } from "mdast";

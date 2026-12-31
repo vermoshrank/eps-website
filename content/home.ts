@@ -1,3 +1,5 @@
+/* Supply the homepage with event listings, recruitment details, podcast links and Instagram posts. */
+
 const spotifyShowId = "2QDdoWMDXdkZvnHTD0Wblm";
 export const podcast = {
   title: "Penny For Your Thoughts",

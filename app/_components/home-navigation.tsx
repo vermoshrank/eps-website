@@ -1,3 +1,5 @@
+/* Link to homepage sections from any page and handle keyboard and pointer dismissal of the Home menu. */
+
 "use client";
 
 import { useEffect, useRef } from "react";

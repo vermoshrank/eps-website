@@ -1,8 +1,9 @@
+/* Measure the sticky header for anchor links and control its shadow and visibility on scroll. */
+
 "use client";
 
 import { type ReactNode, useEffect, useRef } from "react";
 
-// Wrap the shared header with sticky scroll behavior and height tracking.
 export function StickyMasthead({ children }: { children: ReactNode }) {
   const mastheadRef = useRef<HTMLElement>(null);
   const markerRef = useRef<HTMLDivElement>(null);

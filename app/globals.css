@@ -1,3 +1,5 @@
+/* Load Tailwind and define the site's colors, typography, layout helpers and shared controls. */
+
 @import "tailwindcss";
 
 /* Site-wide design tokens */

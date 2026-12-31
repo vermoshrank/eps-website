@@ -1,7 +1,8 @@
+/* Give the archive and article reader a shared header, stylesheet and skip-link target. */
+
 import { SiteHeader } from "@/app/_components/site-header";
 import "./articles.css";
 
-// Give the archive and article reader a shared header and skip-link target.
 export default function ArticlesLayout({ children }: { children: React.ReactNode }) {
   return (
     <>

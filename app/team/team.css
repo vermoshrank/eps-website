@@ -1,3 +1,5 @@
+/* Style the team directory, portfolio links, responsive member grids and portraits. */
+
 /* Roster page spacing and introduction banner. */
 .team-main {
   padding-bottom: clamp(4rem, 8vw, 7rem);

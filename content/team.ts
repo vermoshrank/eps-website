@@ -1,3 +1,5 @@
+/* Define the academic year's roster, member profiles and portfolio order for the team page. */
+
 export type TeamMember = {
   name: string;
   role: string;

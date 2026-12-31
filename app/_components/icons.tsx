@@ -1,3 +1,5 @@
+/* Provide the shared SVG icons for navigation, actions and social links. */
+
 import type { ReactNode } from "react";
 
 const paths = {

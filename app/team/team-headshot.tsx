@@ -1,9 +1,10 @@
+/* Show a team member's initials when their headshot is missing or fails to load. */
+
 "use client";
 
 import Image from "next/image";
 import { useState } from "react";
 
-// Show a headshot when available and fall back to the member's initials.
 export function TeamHeadshot({ name, src, eager }: { name: string; src?: string; eager: boolean }) {
   const [failedSrc, setFailedSrc] = useState<string>();
   const initials = name.trim().split(/\s+/)

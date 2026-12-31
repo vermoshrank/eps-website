@@ -1,7 +1,8 @@
+/* Introduce EPS and adapt the hero's join link to the current recruitment status. */
+
 import { HeroArt } from "./hero-art";
 import "./hero.css";
 
-// Introduce EPS and show a join link that reflects current recruitment status.
 export function Hero({ recruitmentOpen }: { recruitmentOpen: boolean }) {
   return (
     <section className="hero" aria-labelledby="hero-title">

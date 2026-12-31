@@ -1,3 +1,5 @@
+/* Present team members by portfolio with jump links to each section of the roster. */
+
 import type { Metadata } from "next";
 import { Icon } from "@/app/_components/icons";
 import { SiteHeader } from "@/app/_components/site-header";

@@ -1,3 +1,5 @@
+/* Assemble the shared EPS masthead with a skip link, site navigation and Instagram link. */
+
 import Image from "next/image";
 import Link from "next/link";
 import { contacts } from "@/content/contacts";

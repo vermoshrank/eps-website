@@ -1,3 +1,5 @@
+/* Render the homepage sculpture and orbit artwork with a pause and play control. */
+
 "use client";
 
 import Image from "next/image";
