@@ -1,3 +1,153 @@
+/* Bring the skip link into view when it receives focus. */
+.skip-link {
+  position: fixed;
+  z-index: 10;
+  left: 12px;
+  top: 12px;
+  padding: 11px 18px;
+  transform: translateY(-160%);
+  background: var(--paper);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+/* StickyMasthead observes this marker to toggle the header shadow. */
+.masthead-scroll-marker {
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: 1px;
+  height: 8px;
+  pointer-events: none;
+}
+
+/* Sticky header and its scroll-dependent shadow. */
+.masthead {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  border-bottom: 1px solid var(--line);
+  background: var(--paper);
+}
+
+.masthead::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  box-shadow: 0 5px 14px rgb(29 48 78 / 10%);
+  pointer-events: none;
+}
+
+.masthead[data-scrolled]::after {
+  opacity: 1;
+}
+
+.masthead-inner {
+  display: flex;
+  gap: clamp(22px, 3.6vw, 60px);
+  align-items: center;
+  min-height: 84px;
+}
+
+/* Header navigation and Instagram link. */
+.masthead nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(20px, 2.6vw, 42px);
+  margin-left: auto;
+}
+
+.masthead nav :is(a, summary),
+.header-instagram {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: .87rem;
+  font-weight: 600;
+}
+
+.header-instagram {
+  gap: 8px;
+  color: var(--burgundy);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .header-instagram:hover {
+    text-decoration: underline;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .masthead::after {
+    transition: opacity 160ms var(--ease-out);
+  }
+}
+
+/* Slide the mobile header offscreen when the scroll tracker hides it. */
+@media (prefers-reduced-motion: no-preference) and (max-width: 680px) {
+  .masthead {
+    transition: transform 200ms var(--ease-out);
+  }
+
+  /* Keep the dropdown and keyboard focus visible during scrolling. */
+  .masthead[data-scroll-hidden]:not(:has(.home-nav[open], :focus-visible)) {
+    transform: translateY(calc(-100% - 18px));
+  }
+
+  .masthead:has(:focus-visible) {
+    transition: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .masthead-inner {
+    gap: 26px;
+  }
+}
+
+@media (max-width: 680px) {
+  .masthead-inner {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0 14px;
+    padding-top: 13px;
+  }
+
+  .masthead nav {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    width: 100%;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0 clamp(5px, 1.5vw, 9px);
+    margin-top: 5px;
+  }
+
+  .masthead nav :is(a, summary) {
+    font-size: .82rem;
+  }
+
+  .header-instagram {
+    grid-column: 2;
+    grid-row: 1;
+    justify-content: center;
+    min-width: 44px;
+    gap: 0;
+  }
+
+  .header-instagram svg:first-child {
+    width: 20px;
+    height: 20px;
+  }
+
+  .header-instagram span,
+  .header-instagram svg:last-child {
+    display: none;
+  }
+}
+
 /* Main navigation controls, focus rings, and current-page indicators. */
 .masthead .nav-control {
   position: relative;

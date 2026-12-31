@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
+import { Icon } from "@/app/_components/icons";
+import { SiteHeader } from "@/app/_components/site-header";
 import { teamRoster, type TeamMember } from "@/content/team";
-import { Icon } from "../icons";
-import { SiteHeader } from "../site-header";
 import { TeamHeadshot } from "./team-headshot";
 import "./team.css";
 

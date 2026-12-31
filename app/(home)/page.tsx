@@ -2,11 +2,13 @@ import Image from "next/image";
 import Link from "next/link";
 import { connection } from "next/server";
 import { Suspense } from "react";
+import { Icon } from "@/app/_components/icons";
+import { SiteHeader } from "@/app/_components/site-header";
+import { contacts } from "@/content/contacts";
+import { announcements, instagramPosts, podcast } from "@/content/home";
 import { Hero } from "./hero";
-import { announcements, contacts, instagramPosts, podcast } from "./home-content";
-import { Icon } from "./icons";
 import SectionReveals from "./section-reveals";
-import { SiteHeader } from "./site-header";
+import "./home.css";
 
 // The program cards share one layout and use icon names from the Icon component.
 const programs = [
@@ -133,7 +135,7 @@ export default function Home() {
         <section className="wrap podcast" id="podcast" aria-labelledby="podcast-heading">
           <div>
             <h2 id="podcast-heading">{podcast.title}</h2>
-            <p>Are people in wealthier countries happier? In our first podcast episode, Thomas Siggers and UBC economist Dr. John F. Helliwell explore the findings of the World Happiness Report.</p>
+            <p>{podcast.description}</p>
             <a className="text-link" href={podcast.url} target="_blank" rel="noopener noreferrer">
               All episodes on Spotify<span className="sr-only"> in a new tab</span><Icon name="external" size={15} />
             </a>

@@ -117,8 +117,21 @@
   margin-inline: auto;
 }
 
-.article-back {
+.article-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
   margin-bottom: clamp(16px, 2.6vw, 36px);
+}
+
+.article-actions a {
+  gap: 8px;
+}
+
+.article-actions .open-pdf {
+  padding-inline: 12px;
 }
 
 .article-back svg {
@@ -134,13 +147,142 @@
   font-size: clamp(1rem, 1.4vw, 1.13rem);
 }
 
-/* Direct PDF link and embedded reader. */
-.open-pdf {
-  margin-block: 22px 16px;
+/* Keep the text column narrower than the embedded PDF. */
+.article-reader-text {
+  max-width: 45rem;
 }
 
+.article-reader-text h1 {
+  font-size: clamp(2.2rem, 4vw, 3.5rem);
+}
+
+.article-body {
+  margin-top: 1.75rem;
+  padding-top: 1.75rem;
+  border-top: 1px solid var(--line);
+  font-size: clamp(1rem, .95rem + .3vw, 1.125rem);
+  line-height: 1.8;
+}
+
+.article-body p {
+  font: inherit;
+}
+
+.article-body > * + *,
+.article-body :is(li, blockquote) > * + * {
+  margin-top: 1em;
+}
+
+.article-body :is(h2, h3, h4, h5, h6) {
+  font-family: var(--serif);
+  font-weight: 600;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+.article-body :is(h2, h3, h4, h5, h6):not(:first-child) {
+  margin-top: 1.6em;
+}
+
+.article-body h2 {
+  font-size: 1.65em;
+}
+
+.article-body h3 {
+  font-size: 1.3em;
+}
+
+.article-body a {
+  color: var(--burgundy);
+  text-decoration: underline;
+}
+
+.article-body a:hover {
+  color: var(--maroon);
+}
+
+.article-body :is(ol, ul) {
+  padding-inline-start: 1.5em;
+  list-style: revert;
+}
+
+.article-body li + li {
+  margin-top: .45em;
+}
+
+.article-body blockquote {
+  margin-inline: clamp(1rem, 4vw, 2.5rem);
+  color: var(--muted);
+  font-style: italic;
+}
+
+.article-body img {
+  max-width: 100%;
+  max-height: 32rem;
+  width: auto;
+  height: auto;
+  margin-inline: auto;
+}
+
+.article-body p:has(> img) + p:has(> em:last-child) {
+  margin-top: .6em;
+  color: var(--muted);
+  font-size: .85em;
+  text-align: center;
+}
+
+.article-body .katex:has(math[display="block"]) {
+  display: block;
+  padding-block: .35em;
+  overflow-x: auto;
+  overflow-y: hidden;
+  text-align: center;
+}
+
+.article-body sup + sup::before {
+  content: ", ";
+}
+
+.article-body :is(pre, table) {
+  display: block;
+  overflow-x: auto;
+  font-size: .9em;
+}
+
+.article-body :is(th, td) {
+  padding: .5em clamp(.3em, 1.5vw, .8em);
+  border: 1px solid var(--line);
+  overflow-wrap: normal;
+}
+
+.article-body :is(th, pre) {
+  background: var(--tint);
+}
+
+.article-body hr {
+  border-color: var(--line);
+}
+
+.article-body .footnotes {
+  margin-top: 2.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: .9em;
+}
+
+.article-body .footnotes ol {
+  margin-top: 1em;
+}
+
+.article-body :is(.footnotes li, [data-footnote-ref]):target {
+  background: var(--tint);
+}
+
+/* PDF-only articles retain the embedded reader. */
 .article-pdf {
   display: block;
+  margin-top: 1.75rem;
   width: 100%;
   max-width: 100%;
   height: 78vh;
@@ -153,8 +295,12 @@
   padding: 20px;
 }
 
-/* Stack each cover above its article details on small screens. */
+/* Stack archive covers and keep long reader titles compact on small screens. */
 @media (max-width: 600px) {
+  .article-reader h1 {
+    font-size: clamp(1.875rem, 8.8vw, 2.2rem);
+  }
+
   .archive-entry {
     display: block;
   }

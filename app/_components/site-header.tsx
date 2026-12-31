@@ -1,10 +1,10 @@
 import Image from "next/image";
 import Link from "next/link";
-import { contacts } from "./home-content";
+import { contacts } from "@/content/contacts";
 import { HomeNavigation } from "./home-navigation";
 import { Icon } from "./icons";
 import { StickyMasthead } from "./sticky-masthead";
-import "./masthead-brand.css";
+import "./site-header.css";
 
 // Render shared navigation with the current page identified.
 export function SiteHeader({ page = "home" }: { page?: "home" | "articles" | "team" }) {

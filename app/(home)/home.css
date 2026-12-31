@@ -1,0 +1,517 @@
+.section-space {
+  padding-block: clamp(62px, 6vw, 94px);
+}
+
+/* Mission band and two-column introduction. */
+.mission-band {
+  background: var(--maroon);
+  color: var(--paper);
+}
+
+.mission-inner {
+  display: grid;
+  grid-template-columns: minmax(200px, .64fr) 1.5fr;
+  gap: 6%;
+  align-items: center;
+  padding-block: clamp(34px, 3.4vw, 55px);
+}
+
+.mission-inner h2 {
+  font-size: clamp(2rem, 3.2vw, 3rem);
+  font-style: italic;
+  font-weight: 400;
+}
+
+.mission-inner p {
+  max-width: 750px;
+  font-size: clamp(.98rem, 1.2vw, 1.12rem);
+  color: #f2e8df;
+}
+
+/* Programs and Instagram posts share the same three-column grid on wide screens. */
+.program-grid,
+.post-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+/* Program cards and separators. */
+.program-grid {
+  margin-top: clamp(32px, 3.6vw, 54px);
+}
+
+.program-grid article {
+  padding-inline: clamp(22px, 3vw, 44px);
+  border-inline-start: 1px solid var(--stone);
+}
+
+.program-grid article:first-child {
+  border: 0;
+  padding-left: 0;
+}
+
+.program-grid article:last-child {
+  padding-right: 0;
+}
+
+.program-grid svg,
+.events-title svg {
+  color: var(--burgundy);
+}
+
+.program-grid h3 {
+  margin: 19px 0 11px;
+  font-size: clamp(1.5rem, 2.25vw, 2.1rem);
+}
+
+.program-grid p,
+.events p,
+.podcast p,
+.questions p {
+  color: var(--muted);
+}
+
+/* Upcoming event panel and its two-column layout. */
+.events-inner {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  align-items: center;
+  gap: 7%;
+  padding: 28px clamp(22px, 3.5vw, 54px);
+  border-block: 1px solid var(--line);
+  background: var(--tint);
+}
+
+/* Align the articles link with the card text in the stacked layout. */
+.program-articles-link {
+  grid-column: 2;
+  margin-top: 8px;
+}
+
+/* Event panel heading and details. */
+.events-title {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.events-title h2 {
+  font-size: clamp(1.65rem, 2.7vw, 2.4rem);
+}
+
+.events p {
+  max-width: 530px;
+}
+
+.event-details h3 {
+  font-size: 1.5rem;
+  margin-bottom: 6px;
+}
+
+/* Keep the show introduction beside the Spotify player on wide screens. */
+.podcast {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  align-items: center;
+  gap: 24px 7%;
+  margin-top: clamp(62px, 6vw, 94px);
+}
+
+.podcast h2 {
+  text-wrap: balance;
+}
+
+.podcast p {
+  max-width: 60ch;
+  margin-block: 18px 8px;
+}
+
+.podcast iframe {
+  border-radius: 12px;
+}
+
+/* Instagram gallery heading and card layout. */
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 10px 24px;
+  margin-bottom: 32px;
+}
+
+.post-grid {
+  gap: clamp(15px, 2.2vw, 32px);
+}
+
+.post {
+  display: block;
+}
+
+/* Reserve space for the full-bleed thumbnails while they load. */
+.post-image {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: #e7e3d9;
+}
+
+.post-image img {
+  object-fit: cover;
+  object-position: center;
+}
+
+.post-caption {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 5px 16px;
+  padding-top: 17px;
+}
+
+.post-caption svg {
+  color: var(--burgundy);
+}
+
+.post-category {
+  font-size: .73rem;
+  color: var(--burgundy);
+  font-weight: 600;
+}
+
+.post h3 {
+  grid-column: 1 / -1;
+  font-size: clamp(1.2rem, 1.8vw, 1.6rem);
+  max-width: 30ch;
+}
+
+/* FAQ band and layout shared with the recruitment section. */
+.faq-band {
+  background: var(--tint);
+  border-block: 1px solid var(--line);
+}
+
+.faq-inner,
+.join-inner {
+  display: grid;
+  grid-template-columns: .9fr 1.4fr;
+  gap: 7%;
+  padding-block: clamp(52px, 5.5vw, 83px);
+}
+
+.faq-inner h2 {
+  font-size: clamp(2.2rem, 3.2vw, 3.15rem);
+}
+
+/* Question rows and native disclosure controls. */
+.questions {
+  border-top: 1px solid var(--stone);
+}
+
+.questions details {
+  border-bottom: 1px solid var(--stone);
+}
+
+.questions summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  min-height: 58px;
+  padding: 15px 2px;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.5;
+  list-style: none;
+  cursor: pointer;
+}
+
+.questions summary::-webkit-details-marker {
+  display: none;
+}
+
+.disclosure-icon {
+  color: var(--burgundy);
+  flex: none;
+}
+
+/* Swap the plus and minus using the native disclosure state. */
+.disclosure-icon svg:last-child,
+details[open] .disclosure-icon svg:first-child {
+  display: none;
+}
+
+details[open] .disclosure-icon svg:last-child {
+  display: block;
+}
+
+.questions p {
+  max-width: 62ch;
+  margin: 0 25px 20px 2px;
+}
+
+/* Recruitment band and application links. */
+.join-band {
+  background: var(--maroon);
+  color: var(--paper);
+}
+
+.join-inner p {
+  max-width: 52ch;
+  color: #f2e8df;
+}
+
+.join-inner .text-link {
+  margin-top: 7px;
+  color: var(--paper);
+  text-decoration: underline;
+}
+
+.join-inner :focus-visible {
+  outline-color: var(--paper);
+}
+
+/* Footer logo and club name. */
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  width: fit-content;
+}
+
+.brand img {
+  width: 39px;
+  height: auto;
+}
+
+.brand span {
+  border-left: 1px solid var(--stone);
+  padding-left: 13px;
+  font-family: var(--serif);
+  font-size: 1.01rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+/* Footer */
+.footer-main {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 26px;
+  padding: 38px 0 28px;
+}
+
+.footer-links {
+  display: flex;
+  align-items: center;
+  gap: clamp(17px, 2.2vw, 32px);
+  flex-wrap: wrap;
+}
+
+.footer-links a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 8px;
+  font-size: .85rem;
+  font-weight: 600;
+}
+
+.credit {
+  border-top: 1px solid var(--line);
+  padding-block: 17px 24px;
+  color: var(--muted);
+  font-size: .75rem;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .post:hover h3,
+  .footer-links a:hover {
+    text-decoration: underline;
+  }
+
+  .questions summary:hover,
+  .post:hover h3 {
+    color: var(--burgundy);
+  }
+}
+
+/* Animate native FAQ disclosures where the browser supports it. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports selector(details::details-content) and (transition-behavior: allow-discrete) {
+    .questions details::details-content {
+      display: grid;
+      grid-template-rows: 0fr;
+      overflow: clip;
+      opacity: 0;
+      transition: grid-template-rows 250ms var(--ease-out), opacity 200ms var(--ease-out),
+        content-visibility 250ms allow-discrete;
+    }
+
+    .questions details[open]::details-content {
+      grid-template-rows: 1fr;
+      opacity: 1;
+    }
+
+    /* Let focus outlines extend beyond the animated panel. */
+    .questions details[open]:has(.answer :focus-visible)::details-content {
+      overflow: visible;
+    }
+
+    .questions .answer {
+      display: flow-root;
+      min-block-size: 0;
+    }
+  }
+}
+
+/* Slightly zoom Instagram thumbnails on hover. */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .post-image img {
+    transition: transform 180ms var(--ease-out);
+  }
+
+  .post:hover .post-image img {
+    transform: scale(1.025);
+  }
+}
+
+@media (max-width: 900px) {
+  .podcast {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-links {
+    gap: 14px;
+  }
+}
+
+@media (max-width: 680px) {
+  .brand {
+    gap: 9px;
+  }
+
+  .brand img {
+    width: 32px;
+  }
+
+  .brand span {
+    font-size: .89rem;
+    padding-left: 10px;
+  }
+
+  .mission-inner,
+  .faq-inner,
+  .join-inner {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .program-grid {
+    grid-template-columns: 1fr;
+    gap: 0;
+    margin-top: 25px;
+  }
+
+  .program-grid article,
+  .program-grid article:first-child,
+  .program-grid article:last-child {
+    display: grid;
+    grid-template-columns: 36px 1fr;
+    gap: 0 15px;
+    padding: 23px 0;
+    border: 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .program-grid article:last-child {
+    padding-bottom: 0;
+  }
+
+  .program-grid article > svg {
+    width: 28px;
+    height: 28px;
+  }
+
+  .program-grid h3 {
+    margin: 0 0 8px;
+  }
+
+  .program-grid p {
+    grid-column: 2;
+  }
+
+  .events-inner {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    padding: 22px;
+  }
+
+  .events-title {
+    gap: 12px;
+  }
+
+  .events-title svg {
+    width: 22px;
+  }
+
+  .section-heading {
+    margin-bottom: 20px;
+  }
+
+  .section-heading .text-link {
+    justify-content: start;
+  }
+
+  .faq-inner {
+    gap: 28px;
+  }
+
+  .desktop-break {
+    display: none;
+  }
+
+  .footer-main {
+    align-items: start;
+    flex-direction: column;
+    gap: 15px;
+    padding: 30px 0 20px;
+  }
+
+  .footer-links {
+    gap: 0 20px;
+  }
+}
+
+/* Stack gallery cards and place each thumbnail beside its caption. */
+@media (max-width: 600px) {
+  .post-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .post {
+    display: grid;
+    grid-template-columns: minmax(94px, .65fr) 1fr;
+    gap: 18px;
+    align-items: center;
+    border-top: 1px solid var(--line);
+    padding-top: 18px;
+  }
+
+  .post-caption {
+    padding: 0;
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+
+  .post-caption svg {
+    grid-row: 3;
+    margin-top: 5px;
+  }
+
+  .post h3 {
+    font-size: clamp(1.04rem, 4.2vw, 1.45rem);
+  }
+}

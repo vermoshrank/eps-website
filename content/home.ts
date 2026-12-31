@@ -1,13 +1,7 @@
-// Keep email addresses plain so callers can use them as text or build mailto links.
-export const contacts = {
-  instagram: "https://www.instagram.com/epsubc/",
-  general: "eps.execs@gmail.com",
-  partnerships: "eps.execs.finance@gmail.com",
-} as const;
-
 const spotifyShowId = "2QDdoWMDXdkZvnHTD0Wblm";
 export const podcast = {
   title: "Penny For Your Thoughts",
+  description: "Are people in wealthier countries happier? In our first podcast episode, Thomas Siggers and UBC economist Dr. John F. Helliwell explore the findings of the World Happiness Report.",
   url: `https://open.spotify.com/show/${spotifyShowId}`,
   embedUrl: `https://open.spotify.com/embed/show/${spotifyShowId}`,
 } as const;

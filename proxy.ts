@@ -1,5 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { articles } from "./app/article-content";
+import { articles } from "@/content/articles";
 
 // Include each reader route and its published PDF and optional cover image.
 const publishedPaths = new Set(articles.flatMap(({ slug, pdf, cover }) =>

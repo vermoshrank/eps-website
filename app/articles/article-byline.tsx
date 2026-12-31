@@ -1,4 +1,4 @@
-import type { Article } from "../article-content";
+import type { Article } from "@/content/articles";
 
 const dateFormat = new Intl.DateTimeFormat("en-CA", { dateStyle: "long", timeZone: "UTC" });
 const authorFormat = new Intl.ListFormat("en-CA", { type: "conjunction" });

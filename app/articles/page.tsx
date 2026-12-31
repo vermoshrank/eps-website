@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { articles } from "../article-content";
-import { Icon } from "../icons";
+import { Icon } from "@/app/_components/icons";
+import { articles } from "@/content/articles";
 import { ArticleByline } from "./article-byline";
 
 export const metadata: Metadata = {

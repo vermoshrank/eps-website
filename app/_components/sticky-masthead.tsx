@@ -14,7 +14,7 @@ export function StickyMasthead({ children }: { children: ReactNode }) {
     if (!masthead || !marker) return;
 
     const root = document.documentElement;
-    // Match the mobile breakpoint in globals.css.
+    // Match the mobile breakpoint in site-header.css.
     const mobile = window.matchMedia("(max-width: 680px)");
     let mastheadHeight = 0;
     let lastScrollY = Math.max(0, window.scrollY);
