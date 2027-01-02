@@ -1,4 +1,4 @@
-/* Track viewport entry so homepage sections appear once and program cards can fade in again. */
+/* Reveal each homepage section and card once, on first entry into the viewport. */
 
 "use client";
 
@@ -11,18 +11,10 @@ export default function SectionReveals() {
     if (!("IntersectionObserver" in window)) return;
 
     const pending = new Set<HTMLElement>();
-    // Update reveal states as items enter or leave the viewport.
+    // Stop observing revealed items so scrolling back never hides them again.
     const observer = new IntersectionObserver((entries) => {
       for (const { target, isIntersecting } of entries) {
-        if (!(target instanceof HTMLElement)) continue;
-
-        // Each program item can fade again after it has left the viewport.
-        if (target.hasAttribute("data-program-reveal")) {
-          target.dataset.programReveal = isIntersecting ? "visible" : "waiting";
-          continue;
-        }
-
-        if (!isIntersecting) continue;
+        if (!isIntersecting || !(target instanceof HTMLElement)) continue;
         target.dataset.reveal = "entered";
         pending.delete(target);
         observer.unobserve(target);
@@ -48,14 +40,10 @@ export default function SectionReveals() {
       observer.observe(target);
     }
 
-    const programItems = document.querySelectorAll<HTMLElement>("[data-program-reveal]");
-    for (const item of programItems) observer.observe(item);
-
-    // Disconnect the observer and clear any reusable reveal states.
+    // Keep entered items visible when returning to a cached homepage.
     return () => {
       observer.disconnect();
       for (const target of pending) target.dataset.reveal = "";
-      for (const item of programItems) item.dataset.programReveal = "";
     };
   }, []);
 

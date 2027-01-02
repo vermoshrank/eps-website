@@ -2,6 +2,7 @@
 
 import type { Metadata } from "next";
 import localFont from "next/font/local";
+import { FragmentHistory } from "./_components/fragment-history";
 import "./globals.css";
 
 // The root layout exposes the bundled fonts as CSS variables for all pages.
@@ -30,8 +31,11 @@ export const metadata: Metadata = {
 // Set the document language and expose the shared fonts to every page.
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en-CA" className={`${openSans.variable} ${playfair.variable}`}>
-      <body className="antialiased">{children}</body>
+    <html lang="en-CA" data-scroll-behavior="smooth" className={`${openSans.variable} ${playfair.variable}`}>
+      <body className="antialiased">
+        <FragmentHistory />
+        {children}
+      </body>
     </html>
   );
 }

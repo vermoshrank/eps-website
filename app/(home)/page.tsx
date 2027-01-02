@@ -110,11 +110,11 @@ export default function Home() {
 
         {/* Program overview. */}
         <section className="wrap programs section-space" id="programs" aria-labelledby="programs-heading">
-          <h2 id="programs-heading" data-program-reveal="">What We Do</h2>
+          <h2 id="programs-heading" data-reveal="">What We Do</h2>
           <div className="program-grid">
             {/* Render a card for each program and link academic content to the archive. */}
             {programs.map((program) => (
-              <article key={program.name} data-program-reveal="">
+              <article key={program.name} data-reveal="">
                 <Icon name={program.icon} size={32} />
                 <h3>{program.name}</h3><p>{program.description}</p>
                 {program.name === "Academic Content" && (

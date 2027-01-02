@@ -18,10 +18,10 @@ export function SiteHeader({ page = "home" }: { page?: "home" | "articles" | "te
       <StickyMasthead>
         <div className="wrap masthead-inner">
           {/* Link the club mark and wordmark to the homepage. */}
-          <Link className="masthead-brand" href={home || "#top"} aria-label="UBC Economic theory & Philosophy Society home">
+          <Link className="masthead-brand" href={home || "#top"} aria-label="EPS Economic theory & Philosophy Society at UBC, home">
             <Image src="/images/eps-mark.png" alt="" width={40} height={44} unoptimized />
-            <span className="masthead-wordmark" aria-hidden="true">EPS</span>
-            <span className="masthead-brand-name" aria-hidden="true">Economic theory &amp;<br />Philosophy Society</span>
+            <span className="masthead-wordmark" aria-hidden="true">EPS</span>{" "}
+            <span className="masthead-brand-name" aria-hidden="true">Economic theory &amp; <br />Philosophy Society</span>
           </Link>
           {/* Internal links for the three main areas of the site. */}
           <nav aria-label="Main navigation">

@@ -4,6 +4,7 @@
 
 import { useEffect, useRef } from "react";
 import { Icon } from "./icons";
+import { useHydrated } from "./use-hydrated";
 
 // Section links shared by the homepage and the rest of the site.
 const homeSections = [
@@ -17,6 +18,7 @@ const homeSections = [
 // Render a Home dropdown with links to the homepage and its sections.
 export function HomeNavigation({ isHome }: { isHome: boolean }) {
   const dropdown = useRef<HTMLDetailsElement>(null);
+  const hydrated = useHydrated();
 
   // Listen on the document so presses outside the dropdown reach the handler.
   useEffect(() => {
@@ -38,6 +40,27 @@ export function HomeNavigation({ isHome }: { isHome: boolean }) {
     if (dropdown.current) dropdown.current.open = false;
   }
 
+  const label = <span className="home-nav-label"><span>Home</span><Icon name="chevron" size={15} /></span>;
+  const links = (
+    <ul className="home-nav-links" id={hydrated ? undefined : "home-sections"}>
+      <li><a href={isHome ? "#top" : "/"} aria-current={isHome ? "page" : undefined} onClick={closeOnSelect}>Home overview</a></li>
+      {homeSections.map(({ label, hash }) => (
+        <li key={hash}><a href={isHome ? hash : `/${hash}`} onClick={closeOnSelect}>{label}</a></li>
+      ))}
+    </ul>
+  );
+
+  // Without JavaScript the menu is visible only while it is the URL target.
+  // Choosing any destination changes that target and closes the menu.
+  if (!hydrated) {
+    return (
+      <div className="home-nav">
+        <a className="nav-control home-nav-trigger" href="#home-sections">{label}</a>
+        {links}
+      </div>
+    );
+  }
+
   return (
     <details
       className="home-nav"
@@ -56,18 +79,8 @@ export function HomeNavigation({ isHome }: { isHome: boolean }) {
         event.currentTarget.open = false;
       }}
     >
-      {/* Native trigger for the Home dropdown. */}
-      <summary className="nav-control home-nav-trigger">
-        <span className="home-nav-label"><span>Home</span><Icon name="chevron" size={15} /></span>
-      </summary>
-      {/* Home overview and section shortcuts. */}
-      <ul className="home-nav-links">
-        <li><a href={isHome ? "#top" : "/"} aria-current={isHome ? "page" : undefined} onClick={closeOnSelect}>Home overview</a></li>
-        {/* Link to local anchors on the homepage and prefix them with / elsewhere. */}
-        {homeSections.map(({ label, hash }) => (
-          <li key={hash}><a href={isHome ? hash : `/${hash}`} onClick={closeOnSelect}>{label}</a></li>
-        ))}
-      </ul>
+      <summary className="nav-control home-nav-trigger">{label}</summary>
+      {links}
     </details>
   );
 }

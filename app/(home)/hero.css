@@ -62,6 +62,7 @@
 }
 
 .hero-copy {
+  container-type: inline-size;
   position: relative;
   z-index: 2;
 }
@@ -87,12 +88,12 @@
   background: #d7a990;
 }
 
-/* Three-line title and its color accents. */
+/* Scale with the copy column so the first line still fits when the hero stops growing. */
 .hero h1 {
   color: white;
   font-family: var(--hero-serif);
   font-weight: 400;
-  font-size: clamp(2.25rem, 5.6vw, 6.5rem);
+  font-size: clamp(2.25rem, 13.5cqi, 6rem);
   line-height: .97;
   letter-spacing: -.038em;
 }
@@ -203,7 +204,7 @@
   border: 0;
   background: transparent;
   color: #e8c5b8;
-  display: grid;
+  display: none;
   place-items: center;
   cursor: pointer;
 }
@@ -283,11 +284,16 @@
 
 /* Enable artwork loops, text entrances, and transitions when motion is allowed. */
 @media (prefers-reduced-motion: no-preference) {
-  .art-board .outer-compass {
+  /* Start both loops only when the pause button can stop them. */
+  .hero-art[data-paused] .motion-button {
+    display: grid;
+  }
+
+  .hero-art[data-paused] .outer-compass {
     animation: hero-compass-turn 140s linear infinite;
   }
 
-  .bust-wrap {
+  .hero-art[data-paused] .bust-wrap {
     animation: hero-bust-drift 10s ease-in-out infinite;
   }
 
@@ -342,13 +348,6 @@
   }
 }
 
-/* Hide the pause control when the artwork loops are disabled. */
-@media (prefers-reduced-motion: reduce) {
-  .hero .motion-button {
-    display: none;
-  }
-}
-
 /* Tighten spacing and rebalance the columns at medium widths. */
 @media (max-width: 920px) {
   .hero {
@@ -375,7 +374,7 @@
 }
 
 /* Stack the artwork under the copy on small screens. */
-@media (max-width: 680px) {
+@container home (max-width: 680px) or (max-width: 30rem) {
   .hero {
     --hero-gutter: clamp(20px, 6vw, 36px);
   }
@@ -394,7 +393,8 @@
   }
 
   .hero h1 {
-    font-size: clamp(2.25rem, 11.4vw, 4.8rem);
+    /* Keep “& Philosophy” together even with enlarged text on a narrow phone. */
+    font-size: clamp(min(2.25rem, 16.5cqi), 11.4vw, 4.8rem);
   }
 
   .hero-description {

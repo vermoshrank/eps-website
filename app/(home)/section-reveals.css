@@ -17,41 +17,21 @@
     transition-delay: var(--reveal-delay, 0ms);
   }
 
-  /* Fade the events and FAQ panels in place. */
+  /* Fade the program cards, events and FAQ panels in place. */
+  .programs [data-reveal],
   .events-inner[data-reveal],
   .questions[data-reveal] {
     --reveal-offset: 0px;
   }
 
-  /* Program cards fade in each time they enter the viewport. */
-  [data-program-reveal="waiting"]:not(:focus-within) {
-    opacity: 0;
-  }
-
-  [data-program-reveal="visible"]:not(:focus-within) {
-    animation: program-fade-in 1200ms ease-out var(--reveal-delay, 0ms) backwards;
-  }
-
-  @keyframes program-fade-in {
-    from {
-      opacity: .18;
+  /* Stagger cards that share a row while leaving stacked cards to enter on their own. */
+  @container home (width > 42.5rem) {
+    :is(.post-grid, .program-grid) > [data-reveal]:nth-child(2) {
+      --reveal-delay: 55ms;
     }
 
-    to {
-      opacity: 1;
+    :is(.post-grid, .program-grid) > [data-reveal]:nth-child(3) {
+      --reveal-delay: 95ms;
     }
-  }
-}
-
-/* Stagger cards that share a row while leaving stacked cards to enter on their own. */
-@media screen and (prefers-reduced-motion: no-preference) and (min-width: 681px) {
-  .post-grid > [data-reveal]:nth-child(2),
-  .program-grid > [data-program-reveal]:nth-child(2) {
-    --reveal-delay: 55ms;
-  }
-
-  .post-grid > [data-reveal]:nth-child(3),
-  .program-grid > [data-program-reveal]:nth-child(3) {
-    --reveal-delay: 95ms;
   }
 }

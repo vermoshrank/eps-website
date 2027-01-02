@@ -1,5 +1,10 @@
 /* Lay out the homepage sections below the hero, from the mission statement to the footer. */
 
+#top {
+  container: home / inline-size;
+  overflow-wrap: anywhere;
+}
+
 .section-space {
   padding-block: clamp(62px, 6vw, 94px);
 }
@@ -379,7 +384,8 @@ details[open] .disclosure-icon svg:last-child {
   }
 }
 
-@media (max-width: 900px) {
+/* Reflow the columns earlier when visitors enlarge their text. */
+@container home (max-width: 56.25rem) {
   .podcast {
     grid-template-columns: 1fr;
   }
@@ -389,7 +395,7 @@ details[open] .disclosure-icon svg:last-child {
   }
 }
 
-@media (max-width: 680px) {
+@container home (max-width: 42.5rem) {
   .brand {
     gap: 9px;
   }
@@ -487,7 +493,7 @@ details[open] .disclosure-icon svg:last-child {
 }
 
 /* Stack gallery cards and place each thumbnail beside its caption. */
-@media (max-width: 600px) {
+@container home (max-width: 37.5rem) {
   .post-grid {
     grid-template-columns: 1fr;
     gap: 24px;
@@ -515,5 +521,31 @@ details[open] .disclosure-icon svg:last-child {
 
   .post h3 {
     font-size: clamp(1.04rem, 4.2vw, 1.45rem);
+  }
+}
+
+/* Give enlarged copy room for whole words on narrow phones. */
+@container home (width < 17rem) {
+  .program-grid p,
+  .program-articles-link {
+    grid-column: 1 / -1;
+  }
+
+  .events-title h2 {
+    font-size: min(1.65rem, 13cqi);
+  }
+
+  .gallery h2,
+  .faq-inner h2,
+  .podcast h2 {
+    font-size: min(2.2rem, 16cqi);
+  }
+
+  .post {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-links a {
+    font-size: min(.85rem, 8cqi);
   }
 }

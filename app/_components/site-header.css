@@ -26,6 +26,7 @@
 
 /* Sticky header and its scroll-dependent shadow. */
 .masthead {
+  container: masthead / inline-size;
   position: sticky;
   top: 0;
   z-index: 5;
@@ -103,16 +104,17 @@
   }
 }
 
-@media (max-width: 900px) {
+/* Size the rows against the user's text size as well as the available width. */
+@container masthead (max-width: 56.25rem) {
   .masthead-inner {
     gap: 26px;
   }
 }
 
-@media (max-width: 680px) {
+@container masthead (max-width: 42.5rem) {
   .masthead-inner {
     display: grid;
-    grid-template-columns: 1fr auto;
+    grid-template-columns: minmax(0, 1fr) auto;
     gap: 0 14px;
     padding-top: 13px;
   }
@@ -200,12 +202,17 @@
   gap: 6px;
 }
 
-.home-nav[open] .home-nav-trigger {
+/* The pre-hydration menu uses a fragment link instead of a scripted disclosure. */
+#home-sections:not(:target) {
+  display: none;
+}
+
+.home-nav:is([open], :has(#home-sections:target)) .home-nav-trigger {
   color: var(--burgundy);
   background: var(--tint);
 }
 
-.home-nav[open] .home-nav-trigger svg {
+.home-nav:is([open], :has(#home-sections:target)) .home-nav-trigger svg {
   transform: rotate(180deg);
 }
 
@@ -215,7 +222,7 @@
   z-index: 1;
   inset-block-start: calc(100% + 4px);
   inset-inline-start: 0;
-  width: 11rem;
+  width: min(11rem, 100vw - 40px);
   max-height: min(19rem, calc(100dvh - var(--masthead-height) - 12px));
   overflow: auto;
   padding: 5px;
@@ -247,7 +254,7 @@
 }
 
 /* Use an icon-only Instagram link and tighter navigation at intermediate widths. */
-@media (min-width: 681px) and (max-width: 850px) {
+@container masthead (42.5rem < width <= 53.125rem) {
   .masthead .header-instagram span,
   .masthead .header-instagram svg:last-child {
     display: none;
@@ -292,7 +299,7 @@
 }
 
 /* Compact the logo and name to leave room for navigation. */
-@media (max-width: 900px) {
+@container masthead (max-width: 56.25rem) {
   .masthead-brand {
     gap: 8px;
   }
@@ -310,5 +317,20 @@
     padding-left: 10px;
     margin-left: 2px;
     font-size: .71rem;
+  }
+}
+
+/* Keep the mark, wordmark and every destination available at large text sizes. */
+@container masthead (width < 18rem) {
+  .masthead-brand-name {
+    display: none;
+  }
+
+  .masthead .nav-control {
+    padding-inline: 4px;
+  }
+
+  .nav-control::after {
+    inset-inline: 4px;
   }
 }

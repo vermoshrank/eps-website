@@ -4,12 +4,14 @@
 
 import Image from "next/image";
 import { useState } from "react";
+import { useHydrated } from "@/app/_components/use-hydrated";
 
 /** Rear and front arcs place the sculpture inside the same inclined orbit. */
 export function HeroArt() {
+  const hydrated = useHydrated();
   const [paused, setPaused] = useState(false);
   return (
-    <div className="hero-art" data-paused={paused}>
+    <div className="hero-art" data-paused={hydrated ? paused : undefined}>
       <div className="art-board">
         {/* Background orbit, registration marks, and rotating compass. */}
         <svg className="diagram rear-diagram" viewBox="0 0 600 540" fill="none" aria-hidden="true">

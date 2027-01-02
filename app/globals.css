@@ -153,7 +153,7 @@ p {
 
 /* Smooth anchor scrolling and button transitions. */
 @media (prefers-reduced-motion: no-preference) {
-  html:not(:has(.skip-link:focus)) {
+  html:not([data-restoring-scroll], :has(.skip-link:focus)) {
     scroll-behavior: smooth;
   }
 
